@@ -3997,3 +3997,7 @@ section {
   .vsl-tlacitko { width: 100%; min-width: 0; }
   .hero-vsl .hero-stats { gap: var(--space-lg); }
 }
+
+/* Typografie (18. 12.): vyvážené nadpisy a krátké podtitulky, odstavce bez osamělého slova na konci (doplňuje main.js) */
+h1, h2, h3, h4, .vsl-sub, .vsl-note, .section-subtitle, .service-accordion-name, .benefit-title { text-wrap: balance; }
+p, li, .benefit-desc, .service-accordion-desc, figcaption, blockquote { text-wrap: pretty; }

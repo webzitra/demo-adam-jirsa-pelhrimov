@@ -481,4 +481,32 @@
         });
     }
 
+
+    // --- Typografie (Lukáš 18. 12.: „na řádku jedno slovo samo, vypadá to divně“) ---
+    // 1) jednopísmenná slova (k, s, v, z, o, u, a, i) nesmí zůstat na konci řádku → pevná mezera za nimi
+    // 2) poslední dvě slova nadpisu, odstavce a položky seznamu drží spolu → žádné samotné slovo na posledním řádku
+    // CSS navíc dělá text-wrap: balance / pretty (style.css); tohle je jistota i pro starší prohlížeče.
+    (function typografie() {
+        var JEDNO = /(^|[\s\u00A0(„"])([kKsSvVzZoOuUaAiI])\s+(?=\S)/g;
+        var VYNECH = /^(SCRIPT|STYLE|TEXTAREA|INPUT|OPTION|SELECT|NOSCRIPT|CODE|PRE)$/;
+        var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+            acceptNode: function (n) { return n.parentNode && VYNECH.test(n.parentNode.nodeName) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }
+        });
+        var u, uzly = [];
+        while ((u = tw.nextNode())) uzly.push(u);
+        uzly.forEach(function (n) {
+            var t = n.nodeValue, t2 = t.replace(JEDNO, '$1$2\u00A0').replace(JEDNO, '$1$2\u00A0');
+            if (t2 !== t) n.nodeValue = t2;
+        });
+        var BLOKY = 'h1, h2, h3, h4, p, li, label, figcaption, blockquote, summary, .vsl-sub, .vsl-note';
+        document.querySelectorAll(BLOKY).forEach(function (el) {
+            if (el.closest('nav, .navbar, .nav-menu, .mobile-menu, .btn, button, select')) return;
+            var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), x, posledni = null;
+            while ((x = w.nextNode())) if (/\S/.test(x.nodeValue) && !VYNECH.test(x.parentNode.nodeName)) posledni = x;
+            if (!posledni) return;
+            var m = posledni.nodeValue.match(/^([\s\S]*\S)\s+(\S{1,16}\s*)$/);
+            if (m) posledni.nodeValue = m[1] + '\u00A0' + m[2];
+        });
+    })();
+
 })();

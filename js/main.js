@@ -234,7 +234,7 @@
 
     // --- Contact form (WZ-LEADS: poptávka se uloží u WebZítra a přijde Adamovi e-mailem) ---
     var LEADS_URL = 'https://webzitra.cz/api/client-leads';
-    var LEAD_LABELS = { name: 'Jméno', phone: 'Telefon', email: 'email', service: 'Mám zájem o', goal: 'Cíl', message: 'Zpráva' };
+    var LEAD_LABELS = { name: 'Jméno', phone: 'Telefon', email: 'email', service: 'Mám zájem o', goal: 'Cíl', zkusenosti: 'Zkušenosti', kdy: 'Kdy může trénovat', message: 'Zpráva' };
     var form = document.querySelector('.contact-form');
     if (form) {
         form.addEventListener('submit', function(e) {
@@ -258,6 +258,10 @@
                 return;
             }
 
+            // past na roboty: skryté pole „web“ člověk nevyplní → tváříme se, že odešlo, nic neposíláme
+            var hp = form.querySelector('[name="web"]');
+            if (hp && hp.value) { form.dispatchEvent(new CustomEvent('lead-odeslan', { bubbles: true, detail: { jmeno: '', email: '', robot: true } })); return; }
+
             var btn = form.querySelector('button[type="submit"]');
             var originalText = btn ? btn.textContent : '';
             if (btn) {
@@ -267,11 +271,17 @@
             }
             // email zůstává pod klíčem "email" — podle něj se nastaví odpověď přímo zájemci
             var payload = { siteId: 'adam-jirsa', page: location.pathname };
+            var volby = {};
             form.querySelectorAll('input, select, textarea').forEach(function(field) {
-                if (!field.name || !field.value.trim()) return;
+                if (!field.name || field.name === 'web' || !field.value.trim()) return;
+                if (field.type === 'checkbox') {   // víc zaškrtnutých hodnot (např. kdy můžeš trénovat) → jedna položka
+                    if (field.checked) (volby[field.name] = volby[field.name] || []).push(field.value);
+                    return;
+                }
                 var value = field.tagName === 'SELECT' ? field.options[field.selectedIndex].text : field.value;
                 payload[LEAD_LABELS[field.name] || field.name] = value.trim().substring(0, 500);
             });
+            Object.keys(volby).forEach(function(k) { payload[LEAD_LABELS[k] || k] = volby[k].join(', ').substring(0, 500); });
             fetch(LEADS_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -281,6 +291,8 @@
                     if (!response.ok || !data.success) throw new Error(data.error || 'Chyba při odesílání');
                 });
             }).then(function() {
+                // funnel (online koučink): stránka si sama ukáže poděkování a pošle potvrzení e-mailem
+                form.dispatchEvent(new CustomEvent('lead-odeslan', { bubbles: true, detail: { jmeno: nameVal.trim(), email: emailVal.trim() } }));
                 if (btn) btn.textContent = 'Odesláno!';
                 form.reset();
                 setTimeout(function() {
@@ -346,11 +358,13 @@
 
     // --- Floating CTA — hide near contact section ---
     var floatingCta = document.querySelector('.floating-cta');
-    var contactSection = document.getElementById('kontakt');
+    var contactSection = document.getElementById('kontakt') || document.getElementById('cta');   // online koučink má formulář v #cta
+    var vslHero = document.querySelector('.hero-vsl');   // u videa je tlačítko „Chci začít“ hned pod ním → plovoucí netřeba
     if (floatingCta && contactSection) {
         window.addEventListener('scroll', function() {
             var contactTop = contactSection.getBoundingClientRect().top;
-            if (contactTop < window.innerHeight * 1.2) {
+            var uVidea = vslHero && vslHero.getBoundingClientRect().bottom > window.innerHeight * 0.35;
+            if (contactTop < window.innerHeight * 1.2 || uVidea) {
                 floatingCta.classList.add('hidden');
             } else {
                 floatingCta.classList.remove('hidden');

@@ -1547,6 +1547,11 @@ section {
   grid-template-columns: repeat(3, 1fr);
 }
 
+/* „Je online koučink pro tebe?“: 4 karty s delšími nadpisy → na počítači 2×2 (ve 4 sloupcích měl nadpis 166 px a lámal se „Jsi / z jiného města“) */
+@media (min-width: 1025px) {
+  #pro-koho .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
 .benefit-card {
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);

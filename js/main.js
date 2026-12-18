@@ -494,8 +494,11 @@
         });
         var u, uzly = [];
         while ((u = tw.nextNode())) uzly.push(u);
+        // tečka mezi položkami zůstane u předchozí položky (řádek nezačne „·“), číslo u svého cviku / potraviny („kladky 3×10“, „160g“)
+        var MNOZSTVI = /(\S)[ \t\n]+(\d+(?:[×x][\dmax]+|\s?(?:g|ml|ks|kg)\b))/g;
         uzly.forEach(function (n) {
-            var t = n.nodeValue, t2 = t.replace(JEDNO, '$1$2\u00A0').replace(JEDNO, '$1$2\u00A0');
+            var t = n.nodeValue, t2 = t.replace(JEDNO, '$1$2\u00A0').replace(JEDNO, '$1$2\u00A0')
+                .replace(/[ \t\n]+·[ \t\n]+/g, '\u00A0· ').replace(MNOZSTVI, '$1\u00A0$2');
             if (t2 !== t) n.nodeValue = t2;
         });
         var BLOKY = 'h1, h2, h3, h4, p, li, label, figcaption, blockquote, summary, .vsl-sub, .vsl-note';
@@ -504,8 +507,21 @@
             var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), x, posledni = null;
             while ((x = w.nextNode())) if (/\S/.test(x.nodeValue) && !VYNECH.test(x.parentNode.nodeName)) posledni = x;
             if (!posledni) return;
-            var m = posledni.nodeValue.match(/^([\s\S]*\S)\s+(\S{1,16}\s*)$/);
-            if (m) posledni.nodeValue = m[1] + '\u00A0' + m[2];
+            // konec bloku: poslední řetězec slov (spojených pevnou mezerou) u nadpisů nejvýš 2 slova (zbytek vyváží
+            // text-wrap: balance), u odstavců až 4 slova, dokud nemá aspoň 14 znaků (18. 12.: „…přesně / pro tebe.“, „jak na to.“)
+            var t = posledni.nodeValue, maxSlov = /^H[1-4]$/.test(el.nodeName) ? 2 : 4, m, ret, slovCh;
+            for (var k = 0; k < 4; k++) {
+                ret = t.replace(/\s+$/, '').match(/\S+(?:\u00A0\S+)*$/);
+                if (!ret) break;
+                slovCh = ret[0].split('\u00A0').length;
+                if (slovCh >= maxSlov || (slovCh >= 2 && ret[0].length >= 14)) break;
+                m = t.match(/^([\s\S]*\S)[ \t\n]+(\S{1,14}(?:\u00A0\S+)*\s*)$/);
+                if (!m) break;
+                var t2 = m[1] + '\u00A0' + m[2], ret2 = t2.replace(/\s+$/, '').match(/\S+(?:\u00A0\S+)*$/);
+                if (ret2 && ret2[0].split('\u00A0').length > maxSlov) break; // spojení by přes předložku přidalo víc slov („z jiného města“)
+                t = t2;
+            }
+            if (t !== posledni.nodeValue) posledni.nodeValue = t;
         });
     })();
 

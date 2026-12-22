@@ -34,7 +34,7 @@
 
   <!-- Styles -->
   <link rel="stylesheet" href="../css/style.css?v=22">
-  <link rel="stylesheet" href="../css/funnel.css?v=1">
+  <link rel="stylesheet" href="../css/funnel.css?v=2">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="page-online page-funnel">
@@ -495,16 +495,23 @@
               <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required>
             </div>
             <input type="text" name="web" class="form-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="f-chyba" role="alert" hidden>Nepovedlo se to odeslat. Zkus to prosím ještě jednou, nebo zavolej <a href="tel:+420731613480">731&nbsp;613&nbsp;480</a>.</p>
             <button type="submit" class="btn btn-primary btn-lg">Odeslat</button>
             <p class="form-note">Údaje použiju jen k&nbsp;tomu, abych se ti ozval. <a href="#ochrana-udaju">Ochrana údajů</a></p>
           </fieldset>
         </form>
 
+        <!-- předání: po odeslání se zapíšou odpovědi a počká se, až to opravdu odejde (js/vsl.js) -->
+        <div class="f-predani" id="predani" hidden>
+          <h3 class="dekuji-titulek">Ukládám si tvoje odpovědi</h3>
+          <ul></ul>
+        </div>
+
         <!-- poděkování po odeslání dotazníku (video Adama + potvrzení e-mailem) -->
         <div class="dekuji" id="dekuji" hidden>
           <h3 class="dekuji-titulek">Hotovo, dotazník mám</h3>
           <div class="vsl-player dekuji-video">
-            <video id="dekuji-video" playsinline preload="metadata" poster="../img/web/dekuji-poster.webp">
+            <video id="dekuji-video" playsinline preload="metadata" poster="../img/web/dekuji-prvni.webp">
               <source src="../video/dekuji-720.mp4?v=19" type="video/mp4" media="(max-width: 768px)">
               <source src="../video/dekuji-1080.mp4?v=19" type="video/mp4">
             </video>
@@ -585,9 +592,9 @@
   <!-- ====== PLOVOUCÍ TLAČÍTKO V TELEFONU ====== -->
   <a href="#cta" class="floating-cta hidden" data-odkud="plovouci">Chci začít</a>
 
-  <script src="../js/main.js?v=24"></script>
-  <script src="../js/vsl.js?v=1"></script>
-  <script src="../js/funnel.js?v=1"></script>
+  <script src="../js/main.js?v=25"></script>
+  <script src="../js/vsl.js?v=2"></script>
+  <script src="../js/funnel.js?v=2"></script>
 
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">

@@ -271,6 +271,29 @@ html:not(.js) .page-funnel .fade-in { opacity: 1; transform: none; }
 .f-form .btn { margin-top: 0.25rem; min-height: 3.5rem; font-size: 1.15rem; }
 .f-form .form-note { margin-top: 0; color: var(--color-text-muted); }
 .f-okno .dekuji-titulek { font-size: clamp(1.7rem, 6.4vw, 2.1rem); letter-spacing: -0.035em; }
+
+/* po odeslání: odpovědi se jedna po druhé zapíšou, pak teprve přijde video */
+.f-predani[hidden], .f-chyba[hidden] { display: none; }
+.f-predani { transition: opacity 0.26s ease; }
+.f-predani.pryc { opacity: 0; }
+.f-predani .dekuji-titulek, .f-okno .dekuji-titulek { outline: none; line-height: 1.15; margin-bottom: 1rem; text-wrap: balance; }
+.f-predani ul { list-style: none; margin: 0; padding: 0; }
+.f-predani li { position: relative; display: grid; grid-template-columns: 7rem minmax(0, 1fr) 1.5rem; gap: 0.75rem; align-items: center; min-height: 3.75rem; padding: 0.7rem 0; border-bottom: 2px solid #e3e7ec; }
+.f-predani li::after { content: ''; position: absolute; inset: auto 0 -2px; height: 2px; background: var(--color-accent); transform: scaleX(0); transform-origin: 0 50%; }
+.f-predani li.bezi::after { transform: scaleX(0.92); transition: transform var(--f-radek, 650ms) cubic-bezier(0.35, 0, 0.25, 1); }
+.f-predani li.hotovo::after { transform: none; transition: transform 0.18s ease-out; }
+.f-predani span { color: var(--color-text-muted); }
+.f-predani b { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; overflow-wrap: anywhere; opacity: 0.38; transition: opacity 0.35s ease; }
+.f-predani li.bezi b { opacity: 1; }
+.f-predani svg { color: var(--f-azur-text); }
+.f-predani path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.f-predani li.hotovo path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.28s ease 0.04s; }
+.f-chyba { margin: 0; padding: 0.85rem 1rem; border-radius: 12px; background: #fdecec; color: #8f1d1d; line-height: 1.45; }
+.f-chyba a { color: inherit; font-weight: 700; }
+.dekuji.nastup .dekuji-titulek { animation: f-nastup 0.5s ease both; }
+.dekuji.nastup .dekuji-video { animation: f-nastup 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both; }
+.dekuji.nastup .dekuji-text { animation: f-nastup 0.5s ease 0.5s both; }
+@keyframes f-nastup { from { opacity: 0; transform: translateY(14px); } }
 html.f-zamek { overflow: hidden; }
 
 /* plovoucí tlačítko se schová, když je stejné tlačítko vidět na stránce */
@@ -327,9 +350,14 @@ html.f-zamek { overflow: hidden; }
   /* okno přes celý telefon */
   .f-okno { width: 100%; height: 100dvh; max-height: none; margin: 0; border-radius: 0; }
   .f-otazky .service-accordion-body-inner { padding-right: 0; }
+  .f-predani li { grid-template-columns: minmax(0, 1fr) 1.5rem; row-gap: 0.1rem; }
+  .f-predani li span { grid-column: 1; font-size: 0.95rem; }
+  .f-predani li b { grid-column: 1; grid-row: 2; }
+  .f-predani li svg { grid-column: 2; grid-row: 1 / 3; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .f-okno[open], .f-okno[open]::backdrop, .f-okno .f-otazka.je { animation: none; }
+  .f-okno[open], .f-okno[open]::backdrop, .f-okno .f-otazka.je, .dekuji.nastup > * { animation: none; }
+  .f-predani, .f-predani b, .f-predani li::after, .f-predani li path { transition: none !important; }
   .f-radky span, .f-pohlidat, .f-krivka .f-bod, .f-mesic i, .f-telefon img { transition: none; }
 }

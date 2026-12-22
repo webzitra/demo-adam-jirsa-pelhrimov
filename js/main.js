@@ -282,6 +282,7 @@
                 payload[LEAD_LABELS[field.name] || field.name] = value.trim().substring(0, 500);
             });
             Object.keys(volby).forEach(function(k) { payload[LEAD_LABELS[k] || k] = volby[k].join(', ').substring(0, 500); });
+            form.dispatchEvent(new CustomEvent('lead-odesilam', { bubbles: true }));   // funnel mezitím ukáže, co se předává
             fetch(LEADS_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -303,6 +304,7 @@
                     }
                 }, 4000);
             }).catch(function() {
+                form.dispatchEvent(new CustomEvent('lead-chyba', { bubbles: true }));
                 if (btn) {
                     btn.textContent = '✗ Chyba, zkus to znovu';
                     btn.disabled = false;

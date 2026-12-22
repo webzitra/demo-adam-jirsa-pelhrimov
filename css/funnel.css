@@ -1,0 +1,323 @@
+/* Funnel online koučinku (prosinec 2026). Načítá se jen na /online-koucink/, základ vzhledu je ve style.css.
+   Bez skriptu je všechno vidět rovnou, animace zapíná až třída .js na <html>. */
+
+.page-funnel {
+  --f-tma: #111111;
+  --f-azur-text: #0b7288;   /* azurová pro malý text na bílé, čitelná (AA) */
+  --f-odstup: clamp(4rem, 8.5vw, 7.25rem);
+  overflow-x: clip;         /* hidden z hlavních stylů by rozbil přilepený telefon v sekci Tvůj týden */
+}
+
+/* základ webu schovává .fade-in, dokud neběží skript; tady musí být obsah vidět i bez něj */
+html:not(.js) .page-funnel .fade-in { opacity: 1; transform: none; }
+
+/* ---------- hlavička ---------- */
+.page-funnel .f-nav-cta { color: var(--color-text-on-accent); }
+.page-funnel .navbar-logo img { display: block; }
+
+/* ---------- sekce a nadpisy ---------- */
+.f-sekce { position: relative; padding: var(--f-odstup) 0; background: var(--color-bg-primary); }
+.f-sekce.f-tmava { background: var(--f-tma); color: #ffffff; }
+.f-sekce.f-seda { background: var(--color-bg-secondary); }
+.f-hlava { max-width: 46rem; margin: 0 auto clamp(2rem, 4vw, 3.25rem); text-align: center; }
+.f-sekce h2 { font-size: clamp(2rem, 4.2vw, 3rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; }
+.f-sekce h3 { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+.f-hlava p { margin-top: 0.9rem; font-size: clamp(1.05rem, 1.5vw, 1.2rem); color: var(--color-text-muted); text-wrap: balance; }
+.f-hlava a, .f-form .form-note a { color: var(--f-azur-text); text-decoration: underline; text-underline-offset: 0.2em; }
+.f-sekce img { display: block; }
+.f-drobne { margin-top: 1.5rem; text-align: center; font-size: var(--font-size-sm); color: var(--color-text-muted); }
+
+/* ---------- 1. video ---------- */
+.f-hero .vsl { max-width: 960px; }
+.f-hero .vsl-title { font-size: clamp(1.95rem, 3.5vw, 2.9rem); letter-spacing: -0.03em; }
+.f-hero .vsl-sub { max-width: 40rem; margin-inline: auto; text-wrap: balance; }
+.f-hero .vsl-cta { position: relative; z-index: 1; }
+.f-hero .vsl-pozn { color: rgba(255, 255, 255, 0.72); }
+.f-hero .hero-stat { text-align: center; }
+.f-hero .hero-stat-label { color: rgba(255, 255, 255, 0.68); text-transform: none; letter-spacing: 0; font-size: var(--font-size-sm); }
+@media (min-width: 900px) {
+  /* video se zmenší tak, aby bylo tlačítko pod ním vidět i na nízké obrazovce */
+  .f-hero .vsl-player { width: min(100%, max(560px, calc((100svh - 21.5rem) * 16 / 9))); margin-inline: auto; }
+}
+
+/* ---------- 2. případovky ---------- */
+.f-milos {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.75rem, 4vw, 3.75rem); align-items: center;
+  padding: clamp(1.25rem, 3.2vw, 3rem); border-radius: 24px; background: var(--f-tma); color: #ffffff;
+}
+.f-milos-fotky { display: grid; grid-template-columns: 1fr 1fr; gap: 0.625rem; }
+.f-milos-fotky img { width: 100%; height: auto; aspect-ratio: 9 / 15; object-fit: cover; border-radius: 14px; }
+.f-milos-fotky figcaption { margin-top: 0.7rem; font-size: 0.95rem; line-height: 1.35; color: rgba(255, 255, 255, 0.66); }
+.f-milos-fotky strong { display: block; font-size: clamp(1.6rem, 2.7vw, 2.25rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.1; color: #ffffff; }
+.f-milos-fotky figure + figure strong { color: var(--color-accent); }
+.f-milos-text h3 { font-size: clamp(1.7rem, 3.1vw, 2.5rem); letter-spacing: -0.03em; line-height: 1.1; }
+.f-milos-text > p { margin-top: 0.9rem; font-size: 1.08rem; color: rgba(255, 255, 255, 0.78); }
+
+.f-krivka { margin-top: 1.75rem; }
+.f-krivka-hodnota { display: flex; align-items: baseline; gap: 0.75rem; font-variant-numeric: tabular-nums; }
+.f-krivka-hodnota strong { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.03em; }
+.f-krivka-hodnota > span { font-size: var(--font-size-sm); color: rgba(255, 255, 255, 0.6); }
+.f-krivka-graf { position: relative; margin-top: 0.35rem; }
+.f-krivka-graf svg { display: block; width: 100%; height: auto; overflow: visible; }
+.f-bod { position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: var(--f-tma); border: 3px solid var(--color-accent); }
+.f-bod b { position: absolute; left: 0.75rem; bottom: 0.35rem; font-size: 0.8125rem; font-weight: 600; line-height: 1; color: rgba(255, 255, 255, 0.82); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.f-bod-konec { background: var(--color-accent); }
+.f-bod-konec b { left: auto; right: -0.15rem; bottom: 1rem; color: #ffffff; font-weight: 800; }
+.f-krivka figcaption { margin-top: 0.75rem; font-size: var(--font-size-sm); color: rgba(255, 255, 255, 0.6); }
+.js .f-krivka.ceka .f-bod { opacity: 0; transform: scale(0.2); }
+.f-krivka .f-bod { transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.2, 1.6, 0.4, 1); }
+
+.f-dva { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 3vw, 2.5rem); margin-top: clamp(2.75rem, 5vw, 4rem); }
+.f-fotky { display: grid; gap: 4px; border-radius: 16px; overflow: hidden; }
+.f-fotky-2 { grid-template-columns: 1fr 1fr; }
+.f-fotky-3 { grid-template-columns: 1fr 1fr 1fr; }
+.f-fotky img { width: 100%; height: 100%; object-fit: cover; }
+.f-dva .f-fotky { aspect-ratio: 584 / 322; }
+.f-dva .f-fotky-2 img { object-position: 50% 0; }
+.f-popisky { display: grid; gap: 4px; margin-top: 0.5rem; font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.f-pripad-hlava { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-top: 0.9rem; }
+.f-pripad-hlava p { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.1; white-space: nowrap; }
+.f-pripad-hlava p span { font-size: 0.95rem; font-weight: 500; letter-spacing: 0; color: var(--color-text-muted); }
+.f-pripad > p { margin-top: 0.4rem; color: var(--color-text-muted); }
+
+.f-dalku {
+  display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(1.25rem, 2.6vw, 2.25rem); align-items: center;
+  margin-top: clamp(2.75rem, 5vw, 4rem); padding: clamp(1.25rem, 3vw, 2.5rem); border-radius: 24px; background: var(--color-bg-secondary);
+}
+.f-dalku h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); letter-spacing: -0.03em; }
+.f-dalku-text p { margin-top: 0.7rem; color: var(--color-text-muted); }
+.f-dalku img { width: 100%; height: auto; border-radius: 16px; box-shadow: var(--shadow-card); }
+.f-dalku figcaption { margin-top: 0.75rem; font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.f-dalku figcaption strong { display: block; font-size: 1.125rem; font-weight: 800; letter-spacing: -0.02em; color: var(--color-text); }
+
+.f-rada { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2.2vw, 1.75rem); margin-top: clamp(2.75rem, 5vw, 4rem); }
+.f-rada:focus-visible, .f-recenze:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 8px; border-radius: 12px; }
+.f-rada .f-fotky { aspect-ratio: 10 / 11; }
+.f-rada .f-pripad-hlava p { font-size: 1.35rem; }
+.f-rada .f-pripad > p { font-size: 0.95rem; }
+
+.f-mereni { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 1rem 3rem; align-items: center; margin-top: clamp(2.75rem, 5vw, 4rem); }
+.f-mereni dl { display: grid; }
+.f-mereni dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.9rem 0; border-top: 1px solid var(--color-border); }
+.f-mereni dl > div:last-child { border-bottom: 1px solid var(--color-border); }
+.f-mereni dt { font-weight: 700; }
+.f-mereni dt span { font-weight: 400; color: var(--color-text-muted); margin-left: 0.35rem; }
+.f-mereni dd { display: flex; align-items: baseline; gap: 1.25rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.f-mereni dd span { color: var(--color-text-muted); }
+.f-mereni dd strong { min-width: 5.2rem; text-align: right; font-weight: 800; font-size: 1.125rem; letter-spacing: -0.02em; }
+
+.f-akce { margin-top: clamp(2.5rem, 5vw, 3.75rem); text-align: center; }
+.f-akce .btn { min-width: 300px; font-size: 1.15rem; }
+.f-akce p { max-width: 34rem; margin: 1rem auto 0; font-size: var(--font-size-sm); color: var(--color-text-muted); }
+
+/* ---------- 3. proč to nevydrželo ---------- */
+.f-proc .container { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: end; }
+.f-proc h2 { font-size: clamp(1.15rem, 1.8vw, 1.35rem); letter-spacing: -0.01em; font-weight: 700; color: rgba(255, 255, 255, 0.72); }
+.f-radky { display: grid; gap: clamp(0.65rem, 1.4vw, 1.1rem); margin-top: 1.5rem; }
+.f-radky span { display: block; font-size: clamp(1.85rem, 3.35vw, 2.75rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.1; text-wrap: balance; transition: color 0.55s ease; }
+.f-radky .f-zlom { color: var(--color-accent); }
+.js .f-radky span:not(.sviti) { color: rgba(255, 255, 255, 0.2); }
+.f-pohlidat img { width: 100%; height: auto; border-radius: 18px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 30px 70px -20px rgba(86, 200, 224, 0.28); }
+.f-pohlidat figcaption { margin-top: 1rem; color: rgba(255, 255, 255, 0.78); }
+.f-pohlidat figcaption span { display: block; margin-top: 0.35rem; font-size: var(--font-size-sm); color: rgba(255, 255, 255, 0.55); }
+.f-pohlidat { transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.2, 0.9, 0.3, 1); }
+.js .f-pohlidat.ceka { opacity: 0; transform: translateY(-28px); }
+
+/* ---------- 4. týden ---------- */
+.f-tyden { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: clamp(2rem, 7vw, 6.5rem); align-items: center; max-width: 62rem; margin-inline: auto; }
+.f-telefon-obal { grid-column: 2; grid-row: 1; }
+.f-telefon { position: relative; width: 100%; max-width: 19rem; margin-inline: auto; aspect-ratio: 1190 / 2552; border-radius: 2.9rem; background: #0a0c0e; box-shadow: 0 0 0 0.55rem #17191c, 0 0 0 calc(0.55rem + 1.5px) #3a3d42, 0 45px 90px -35px rgba(0, 0, 0, 0.55); overflow: hidden; }
+.f-telefon img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; opacity: 0; transition: opacity 0.4s ease; }
+.f-telefon img.je { opacity: 1; }
+.f-kroky { grid-column: 1; grid-row: 1; list-style: none; display: grid; gap: 0.25rem; }
+.f-tyden-krok { position: relative; display: grid; grid-template-columns: 5.75rem 1fr; gap: 1rem; width: 100%; padding: 1rem 1.25rem; border-radius: 16px; text-align: left; overflow: hidden; transition: background 0.3s ease, box-shadow 0.3s ease; }
+.f-tyden-krok:hover { background: rgba(255, 255, 255, 0.6); }
+.f-tyden-krok[aria-pressed="true"] { background: #ffffff; box-shadow: var(--shadow-card); }
+.f-tyden-krok:focus-visible, .f-volba:focus-visible, .f-zpet:focus-visible, .f-zavrit:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+.f-kdy { font-weight: 700; color: var(--color-text-muted); line-height: 1.45; }
+.f-tyden-krok[aria-pressed="true"] .f-kdy { color: var(--f-azur-text); }
+.f-co { color: var(--color-text-muted); line-height: 1.45; }
+.f-co strong { display: block; font-size: 1.125rem; font-weight: 800; letter-spacing: -0.02em; color: var(--color-text); }
+.f-tyden-krok::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--color-accent); transform: scaleX(0); transform-origin: 0 50%; }
+.f-tyden.hraje .f-tyden-krok[aria-pressed="true"]::after { animation: f-beh var(--f-doba, 4s) linear forwards; }
+@keyframes f-beh { to { transform: scaleX(1); } }
+
+/* ---------- 5. kdo tě povede ---------- */
+.f-kdo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.f-kdo-foto { width: 100%; height: auto; border-radius: 24px; }
+.f-kdo-text > p { margin-top: 1.1rem; font-size: 1.1rem; color: rgba(255, 255, 255, 0.8); }
+.f-kdo blockquote { margin-top: 1.5rem; font-size: clamp(1.3rem, 2vw, 1.6rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; text-wrap: balance; }
+.f-cesta { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 2.25rem; }
+.f-cesta li { padding-top: 0.85rem; border-top: 3px solid rgba(255, 255, 255, 0.18); font-size: 0.95rem; line-height: 1.4; color: rgba(255, 255, 255, 0.72); }
+.f-cesta li:last-child { border-top-color: var(--color-accent); }
+.f-cesta strong { display: block; margin-bottom: 0.15rem; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.03em; color: #ffffff; }
+
+/* ---------- 6. recenze ---------- */
+.f-recenze { columns: 2; column-gap: 1.5rem; }
+.f-rec { break-inside: avoid; margin-bottom: 1.5rem; padding: clamp(1.35rem, 2.4vw, 2rem); border-radius: 20px; background: var(--color-bg-secondary); }
+.f-rec blockquote { font-size: 1.05rem; line-height: 1.62; color: #3c3f44; }
+.f-rec mark { background: linear-gradient(transparent 62%, rgba(86, 200, 224, 0.42) 62%); color: var(--color-text); font-weight: 700; }
+.f-rec figcaption { display: flex; align-items: center; gap: 0.75rem; margin-top: 1.1rem; font-size: var(--font-size-sm); line-height: 1.4; color: var(--color-text-muted); }
+.f-rec figcaption img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+.f-rec figcaption strong { display: block; font-size: 1rem; color: var(--color-text); }
+
+/* ---------- 7. cena ---------- */
+.f-cena { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; max-width: 66rem; margin-inline: auto; }
+.f-mesice { display: grid; gap: 2rem; }
+.f-mesic-blok { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: 1.5rem; align-items: center; }
+.f-mesic { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.f-mesic i { aspect-ratio: 1; border-radius: 5px; background: #dfe4ea; }
+.f-mesic i.p { background: var(--color-accent); }
+.f-mesic-blok p { color: var(--color-text-muted); line-height: 1.45; }
+.f-mesic-blok strong { display: block; font-size: 1.125rem; font-weight: 800; letter-spacing: -0.02em; color: var(--color-text); }
+.f-mesic i { transition: background 0.35s ease; transition-delay: calc(var(--i, 0) * 45ms); }
+.js .f-mesice.ceka .f-mesic i.p { background: #dfe4ea; }
+.f-cenovka { padding: clamp(1.5rem, 3vw, 2.5rem); border-radius: 24px; background: #ffffff; box-shadow: var(--shadow-card); }
+.f-castka { font-size: 1.125rem; color: var(--color-text-muted); }
+.f-castka strong { font-size: clamp(2.6rem, 4.6vw, 3.4rem); font-weight: 800; letter-spacing: -0.045em; line-height: 1; color: var(--color-text); }
+.f-cenovka ul { display: grid; margin: 1.25rem 0 1.5rem; }
+.f-cenovka li { padding: 0.65rem 0; border-top: 1px solid var(--color-border); }
+.f-cenovka .btn { width: 100%; font-size: 1.15rem; }
+.f-bez { margin-top: 0.9rem; font-size: var(--font-size-sm); color: var(--color-text-muted); text-align: center; text-wrap: balance; }
+
+/* ---------- 8. sedne / nesedne, otázky ---------- */
+.f-sedne { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); }
+.f-sekce .f-sedne h2, .f-sekce .f-otazky h2 { font-size: clamp(1.6rem, 2.8vw, 2.1rem); }
+.f-sedne ul { margin-top: 1rem; }
+.f-sedne li { padding: 0.85rem 0; border-top: 1px solid var(--color-border); font-size: 1.08rem; font-weight: 600; line-height: 1.4; }
+.f-nesedne li { font-weight: 400; color: var(--color-text-muted); }
+.f-otazky { max-width: 50rem; margin: clamp(3.25rem, 6vw, 5rem) auto 0; }
+.f-otazky .services-accordion { max-width: none; margin-top: 1.25rem; gap: 0; }
+.f-otazky .service-accordion-item,
+.f-otazky .service-accordion-item:hover,
+.f-otazky .service-accordion-item.active { border: 0; border-top: 1px solid var(--color-border); border-radius: 0; box-shadow: none; background: none; }
+.f-otazky .service-accordion-item:last-child { border-bottom: 1px solid var(--color-border); }
+.f-otazky .service-accordion-header { padding: 1.1rem 0; gap: 1rem; }
+.f-otazky .service-accordion-header:hover { background: none; }
+.f-otazky .service-accordion-header:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; border-radius: 8px; }
+.f-otazky .service-accordion-name { margin: 0; font-size: 1.125rem; }
+.f-otazky .service-accordion-toggle { flex-shrink: 0; }
+.f-otazky .service-accordion-body-inner { padding: 0 3.25rem 1.35rem 0; border-top: 0; }
+.f-otazky .service-accordion-desc { margin: 0; }
+
+/* ---------- 9. závěr s první otázkou ---------- */
+.f-sekce.f-zaver { overflow: hidden; background: #111111 url('../img/funnel/posilovna.webp') 50% 32% / cover no-repeat; }
+.f-zaver::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12, 13, 15, 0.86), rgba(12, 13, 15, 0.5)); }
+.f-zaver .container { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+.f-zaver h2 { font-size: clamp(2.2rem, 3.9vw, 3rem); }
+.f-zaver-text > p { margin-top: 1rem; font-size: 1.1rem; color: rgba(255, 255, 255, 0.82); max-width: 30rem; }
+.f-zaver .f-primo { margin-top: 1.75rem; font-size: 1rem; color: rgba(255, 255, 255, 0.72); }
+.f-primo a { color: #ffffff; font-weight: 700; text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.25em; }
+.f-prvni-otazka[hidden] { display: none; }
+.f-volby { display: grid; gap: 0.625rem; }
+.f-volba {
+  display: flex; align-items: center; width: 100%; min-height: 3.75rem; padding: 0.9rem 1.4rem; border-radius: 16px; text-align: left;
+  font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; color: var(--color-text); background: #ffffff; border: 2px solid transparent;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+.f-volba:hover { background: var(--color-accent); }
+.f-volba:active { transform: scale(0.985); }
+
+/* formulář bez skriptu (celý na stránce) */
+.f-zaver .contact-form-wrapper { color: var(--color-text); }
+.f-form fieldset { border: 0; min-width: 0; display: grid; gap: 1rem; }
+.f-form legend { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; padding: 0; margin-bottom: 0.75rem; }
+.f-form input, .f-form select { min-height: 3.25rem; font-size: 1.0625rem; border-radius: 12px; }
+
+/* ---------- okno s dotazníkem ---------- */
+.f-okno {
+  width: min(100% - 2rem, 34rem); max-width: none; max-height: min(100dvh - 2rem, 48rem); margin: auto; padding: 0; border: 0; border-radius: 24px;
+  background: #ffffff; color: var(--color-text); overflow: hidden auto; overscroll-behavior: contain; box-shadow: 0 40px 120px rgba(0, 0, 0, 0.45);
+}
+.f-okno::backdrop { background: rgba(10, 11, 13, 0.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.f-okno[open] { animation: f-prijezd 0.32s cubic-bezier(0.2, 0.9, 0.3, 1); }
+.f-okno[open]::backdrop { animation: f-objev 0.25s ease; }
+@keyframes f-prijezd { from { opacity: 0; transform: translateY(28px); } }
+@keyframes f-objev { from { opacity: 0; } }
+.f-lista { position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: 5rem 1fr 5rem; align-items: center; padding: 0.75rem 1rem; background: #ffffff; }
+.f-zpet, .f-zavrit { min-height: 2.75rem; padding: 0 0.5rem; border-radius: 10px; font-weight: 600; color: var(--color-text-muted); }
+.f-zpet { justify-self: start; }
+.f-zavrit { grid-column: 3; justify-self: end; }
+.f-zpet[hidden] { visibility: hidden; display: block; }
+.f-postup { grid-column: 2; display: grid; grid-auto-flow: column; gap: 6px; }
+.f-postup i { height: 5px; border-radius: 3px; background: #e3e7ec; transition: background 0.3s ease; }
+.f-postup i.je { background: var(--color-accent); }
+.f-okno-obsah { padding: 0.5rem clamp(1.25rem, 5vw, 2.25rem) clamp(1.5rem, 5vw, 2.25rem); }
+.f-okno .contact-form-wrapper, .f-okno .contact-form-wrapper:focus-within { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.f-okno .f-otazka:not(.je) { display: none; }
+.f-okno .f-otazka.je { animation: f-krok 0.28s ease; }
+@keyframes f-krok { from { opacity: 0; transform: translateX(18px); } }
+.f-okno .f-form legend { font-size: clamp(1.7rem, 6.4vw, 2.1rem); letter-spacing: -0.035em; line-height: 1.1; margin-bottom: 1rem; outline: none; text-wrap: balance; }
+.f-okno .f-form select { display: none; }
+.f-okno .f-volba { background: var(--color-bg-secondary); }
+.f-okno .f-volba:hover, .f-okno .f-volba[aria-pressed="true"] { background: rgba(86, 200, 224, 0.2); border-color: var(--color-accent); }
+.f-otazka-pozn { margin-top: -0.35rem; color: var(--color-text-muted); }
+.f-dukaz { display: flex; align-items: center; gap: 0.8rem; margin-top: 0.75rem; padding: 0.75rem 1rem 0.75rem 0.75rem; border-radius: 14px; background: var(--f-tma); color: #ffffff; font-size: 0.95rem; line-height: 1.4; }
+.f-dukaz[hidden] { display: none; }
+.f-dukaz img { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; object-position: 50% 12%; flex-shrink: 0; }
+.f-form .form-group { gap: 0.4rem; }
+.f-form .form-group label { color: var(--color-text); }
+.f-form .btn { margin-top: 0.25rem; min-height: 3.5rem; font-size: 1.15rem; }
+.f-form .form-note { margin-top: 0; color: var(--color-text-muted); }
+.f-okno .dekuji-titulek { font-size: clamp(1.7rem, 6.4vw, 2.1rem); letter-spacing: -0.035em; }
+html.f-zamek { overflow: hidden; }
+
+/* plovoucí tlačítko se schová, když je stejné tlačítko vidět na stránce */
+.page-funnel.f-ma-tlacitko .floating-cta { opacity: 0; pointer-events: none; transform: translateX(-50%) translateY(20px); }
+
+/* ---------- telefon a tablet ---------- */
+@media (max-width: 1000px) {
+  .f-dalku { grid-template-columns: 1fr 1fr; }
+  .f-dalku-text { grid-column: 1 / -1; }
+  .f-rada {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(66%, 17rem); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(var(--container-padding) * -1); padding-inline: var(--container-padding); scroll-padding-inline: var(--container-padding);
+  }
+  .f-rada::-webkit-scrollbar, .f-recenze::-webkit-scrollbar { display: none; }
+  .f-rada > * { scroll-snap-align: start; }
+}
+@media (max-width: 860px) {
+  .f-milos { grid-template-columns: 1fr; margin-inline: calc(var(--container-padding) * -1); padding: 1.5rem var(--container-padding) 2rem; border-radius: 0; }
+  .f-dva, .f-proc .container, .f-kdo, .f-cena, .f-sedne, .f-zaver .container { grid-template-columns: 1fr; }
+  .f-dva { gap: 2.5rem; }
+  .f-kdo-foto { aspect-ratio: 1 / 0.86; object-fit: cover; object-position: 50% 20%; }
+  .f-tyden { display: block; }
+  /* telefon zůstane nahoře, dokud člověk prochází kroky pod ním */
+  .f-telefon-obal { position: sticky; top: 0; z-index: 1; height: min(25.5rem, 54svh); margin: 0 -0.5rem 1rem; overflow: hidden; padding: 0.75rem 0 0; background: var(--color-bg-secondary); }
+  .f-telefon-obal::after { content: ''; position: absolute; inset: auto 0 0; height: 18%; background: linear-gradient(rgba(245, 247, 250, 0), #f5f7fa 92%); }
+  .f-telefon { max-width: 15.5rem; }
+  .f-kroky { max-width: 34rem; width: 100%; margin-inline: auto; }
+  .f-recenze {
+    columns: auto; display: grid; grid-auto-flow: column; grid-auto-columns: min(86%, 24rem); gap: 0.75rem; align-items: stretch; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(var(--container-padding) * -1); padding-inline: var(--container-padding); scroll-padding-inline: var(--container-padding);
+  }
+  .f-rec { display: flex; flex-direction: column; margin: 0; scroll-snap-align: start; }
+  .f-rec figcaption { margin-top: auto; padding-top: 1.1rem; }
+  .f-mesice { max-width: 30rem; }
+  .f-cesta { grid-template-columns: 1fr 1fr; gap: 1.25rem 1rem; }
+  .f-zaver::before { background: linear-gradient(rgba(12, 13, 15, 0.8), rgba(12, 13, 15, 0.62)); }
+}
+@media (max-width: 768px) {
+  .page-funnel .navbar { position: absolute; height: 64px; }
+  .page-funnel .navbar.scrolled { background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .page-funnel .f-nav-cta { display: none; }
+  .page-funnel .hero.hero-vsl { padding-top: 5.25rem; padding-bottom: 2.75rem; }
+}
+@media (max-width: 640px) {
+  .f-dalku { grid-template-columns: 1fr; margin-inline: calc(var(--container-padding) * -1); padding-inline: var(--container-padding); border-radius: 0; }
+  .f-mereni { grid-template-columns: 1fr; }
+  .f-mereni dt span { display: block; margin: 0; font-size: var(--font-size-sm); }
+  .f-akce .btn { width: 100%; min-width: 0; }
+  .f-tyden-krok { grid-template-columns: 5rem 1fr; gap: 0.75rem; padding: 0.8rem 1rem; }
+  .f-kroky { margin-inline: -0.5rem; width: auto; }
+  .f-mesic-blok { grid-template-columns: clamp(6.5rem, 38vw, 9rem) minmax(0, 1fr); gap: 1.1rem; }
+  .f-mesic { gap: 4px; }
+  /* okno přes celý telefon */
+  .f-okno { width: 100%; height: 100dvh; max-height: none; margin: 0; border-radius: 0; }
+  .f-otazky .service-accordion-body-inner { padding-right: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .f-okno[open], .f-okno[open]::backdrop, .f-okno .f-otazka.je { animation: none; }
+  .f-radky span, .f-pohlidat, .f-krivka .f-bod, .f-mesic i, .f-telefon img { transition: none; }
+}

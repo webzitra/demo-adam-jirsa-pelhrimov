@@ -3,28 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Online koučink 1:1 — Adam Jirsa, osobní trenér</title>
-  <meta name="description" content="Kompletní online koučink na míru. Tréninkový plán, stravovací plán, ukázková videa, suplementace a pravidelné kontroly. 2 500 Kč/měsíc.">
+  <title>Online koučink s Adamem Jirsou | trénink a jídelníček na míru</title>
+  <meta name="description" content="Trénink a jídelníček na míru, každý týden kontrola a úprava plánu. Podívej se, co dokázali Adamovi klienti. 2 500 Kč měsíčně, bez závazku.">
   <meta name="author" content="Adam Jirsa">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://adamjirsa.cz/online-koucink/">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Online koučink 1:1 — Adam Jirsa | Trénink a výživa na míru">
-  <meta property="og:description" content="Trénuj odkudkoliv pod mým vedením. Tréninkový plán, výživa a pravidelné kontroly — vše online. 2 500 Kč/měsíc.">
+  <meta property="og:title" content="Už tě nebaví pořád začínat odznova?">
+  <meta property="og:description" content="Trénink a jídelníček na míru a každý týden kontrola. Online koučink s Adamem Jirsou.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://adamjirsa.cz/online-koucink/">
   <meta property="og:locale" content="cs_CZ">
-  <meta property="og:image" content="https://adamjirsa.cz/img/og-online-koucink.jpg">
+  <meta property="og:image" content="https://adamjirsa.cz/img/og-koucink-2026.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Adam Jirsa — Online koučink 1:1, osobní trenér">
+  <meta property="og:image:alt" content="Adam Jirsa, osobní trenér. Nadpis: Už tě nebaví pořád začínat odznova?">
   <meta property="og:site_name" content="Adam Jirsa Fitness">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Online koučink 1:1 — Adam Jirsa | Trénink a výživa na míru">
-  <meta name="twitter:description" content="Trénuj odkudkoliv pod mým vedením. Tréninkový plán, výživa a pravidelné kontroly.">
-  <meta name="twitter:image" content="https://adamjirsa.cz/img/og-online-koucink.jpg">
-  <meta name="theme-color" content="#56C8E0">
+  <meta name="twitter:title" content="Už tě nebaví pořád začínat odznova?">
+  <meta name="twitter:description" content="Trénink a jídelníček na míru a každý týden kontrola. Online koučink s Adamem Jirsou.">
+  <meta name="twitter:image" content="https://adamjirsa.cz/img/og-koucink-2026.jpg">
+  <meta name="theme-color" content="#111111">
 
   <!-- Favicon -->
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
@@ -34,50 +34,26 @@
 
   <!-- Styles -->
   <link rel="stylesheet" href="../css/style.css?v=22">
+  <link rel="stylesheet" href="../css/funnel.css?v=1">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
-<body class="page-online">
+<body class="page-online page-funnel">
 
-  <!-- ====== NAVBAR ====== -->
-  <nav class="navbar" role="navigation" aria-label="Hlavní navigace">
+  <!-- ====== HLAVIČKA: jen logo a tlačítko, žádné odkazy ven ====== -->
+  <nav class="navbar" aria-label="Hlavní navigace">
     <div class="container">
       <a href="../" class="navbar-logo"><img src="../img/web/logo-bila.webp" alt="Adam Jirsa Fitness Trenér" style="height: 44px; width: auto;"></a>
-
-      <div class="navbar-links">
-        <a href="../" class="nav-link">Hlavní stránka</a>
-        <a href="#co-dostanes" class="nav-link">Co dostaneš</a>
-        <a href="#jak-to-funguje" class="nav-link">Jak to funguje</a>
-        <a href="#cenik" class="nav-link">Ceník</a>
-        <a href="#faq" class="nav-link">FAQ</a>
-        <a href="#cta" class="btn btn-primary btn-sm navbar-cta">Chci začít</a>
-      </div>
-
-      <button class="navbar-toggle" aria-label="Otevřít menu" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <a href="#cta" class="btn btn-primary btn-sm f-nav-cta" data-odkud="hlavicka">Chci začít</a>
     </div>
   </nav>
 
-  <!-- Mobile Menu (MIMO nav kvůli z-index stacking context) -->
-  <div class="navbar-mobile" role="dialog" aria-label="Mobilní menu">
-    <a href="../" class="nav-link">Hlavní stránka</a>
-    <a href="#co-dostanes" class="nav-link">Co dostaneš</a>
-    <a href="#jak-to-funguje" class="nav-link">Jak to funguje</a>
-    <a href="#cenik" class="nav-link">Ceník</a>
-    <a href="#faq" class="nav-link">FAQ</a>
-    <a href="#cta" class="btn btn-primary">Chci začít</a>
-  </div>
-
-
-  <!-- ====== HERO: VSL (video Adama, pod ním „Chci začít“ → dotazník) ====== -->
-  <section class="hero hero-vsl" id="hero">
+  <main>
+  <!-- ====== 1. VIDEO ====== -->
+  <section class="hero hero-vsl f-hero" id="hero">
     <div class="container">
       <div class="vsl">
-        <h1 class="hero-title vsl-title">
-          Trénuj odkudkoliv<br>pod <span class="accent-underline">mým vedením</span>
-        </h1>
-        <p class="vsl-sub">Pusť si necelé 2&nbsp;minuty videa. Ukážu ti, jak online spolupráce funguje a&nbsp;co v&nbsp;ní dostaneš.</p>
+        <h1 class="hero-title vsl-title">Už tě nebaví pořád začínat <span class="accent-underline">odznova</span>?</h1>
+        <p class="vsl-sub">Sestavím ti trénink i&nbsp;jídelníček a&nbsp;každý týden je spolu projdeme. Jak&nbsp;to&nbsp;funguje, ti řeknu ve&nbsp;videu.</p>
 
         <div class="vsl-player" id="vsl">
           <video id="vsl-video" playsinline muted autoplay preload="metadata" poster="../img/web/vsl-poster.webp">
@@ -97,822 +73,428 @@
         </div>
 
         <div class="vsl-cta">
-          <a href="#cta" class="btn btn-primary btn-lg vsl-tlacitko">Chci začít</a>
-          <p class="vsl-pozn">Krátký dotazník, zabere minutu. Ozvu&nbsp;se&nbsp;ti&nbsp;do&nbsp;24&nbsp;hodin.</p>
+          <a href="#cta" class="btn btn-primary btn-lg vsl-tlacitko" data-odkud="video">Chci začít</a>
+          <p class="vsl-pozn">Dvě otázky a&nbsp;kontakt. Ozvu&nbsp;se&nbsp;ti do&nbsp;24&nbsp;hodin.</p>
         </div>
 
         <div class="hero-stats fade-in">
           <div class="hero-stat">
-            <div class="hero-stat-value" data-count="100" data-suffix="+">0</div>
-            <div class="hero-stat-label">Spokojených klientů</div>
+            <div class="hero-stat-value" data-count="100" data-suffix="+">100+</div>
+            <div class="hero-stat-label">klientů</div>
           </div>
           <div class="hero-stat">
-            <div class="hero-stat-value" data-count="10" data-suffix="+ let">0</div>
-            <div class="hero-stat-label">Zkušeností</div>
+            <div class="hero-stat-value" data-count="10" data-suffix="+ let">10+ let</div>
+            <div class="hero-stat-label">praxe</div>
           </div>
           <div class="hero-stat">
-            <div class="hero-stat-value" data-count="7" data-suffix="/7">0</div>
-            <div class="hero-stat-label">Dní v týdnu tu jsem</div>
+            <div class="hero-stat-value">5,0</div>
+            <div class="hero-stat-label">na Googlu</div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-
-  <!-- ====== CO DOSTANEŠ ====== -->
-  <section class="benefits" id="co-dostanes">
+  <!-- ====== 2. PŘÍPADOVKY ====== -->
+  <section class="f-sekce f-pripady" id="promeny">
     <div class="container">
-      <div class="section-header fade-in">
-        <h2 class="section-title">Vše, co potřebuješ k&nbsp;výsledkům</h2>
-        <p class="section-subtitle">Žádný generický plán z&nbsp;internetu.<br>Všechno stavím od&nbsp;nuly přesně pro tebe.</p>
+      <header class="f-hlava fade-in">
+        <h2>Co moji klienti dokázali</h2>
+        <p>Trénink, jídelníček a&nbsp;pravidelná kontrola. Stejně povedu i&nbsp;tebe, jen na&nbsp;dálku.</p>
+      </header>
+
+      <article class="f-milos">
+        <div class="f-milos-fotky">
+          <figure>
+            <img src="../img/funnel/milos-pred.webp" alt="Miloš na začátku spolupráce" width="456" height="810" loading="lazy" decoding="async">
+            <figcaption><strong>165 kg</strong> na začátku</figcaption>
+          </figure>
+          <figure>
+            <img src="../img/funnel/milos-po.webp" alt="Miloš po devíti měsících" width="640" height="1137" loading="lazy" decoding="async">
+            <figcaption><strong>125 kg</strong> po 9 měsících</figcaption>
+          </figure>
+        </div>
+
+        <div class="f-milos-text">
+          <h3>Miloš shodil 40&nbsp;kilo za&nbsp;9&nbsp;měsíců</h3>
+          <p>Držel trénink i&nbsp;jídelníček na&nbsp;sto procent a&nbsp;průběžně jsme ho měřili. Přes břicho má o&nbsp;21&nbsp;centimetrů míň.</p>
+
+          <figure class="f-krivka" data-krivka>
+            <p class="f-krivka-hodnota" aria-hidden="true"><strong><span data-krivka-kg>125</span> kg</strong> <span data-krivka-den>25. 2. 2022</span></p>
+            <div class="f-krivka-graf" role="img" aria-label="Milošova váha při šesti měřeních: 165 kg v květnu 2021, 158 kg v červnu, 149,9 kg v červenci, 137,4 kg v září, 128,1 kg v říjnu a 125 kg v únoru 2022.">
+              <svg viewBox="0 0 556 250" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="f-vypln" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#56C8E0" stop-opacity=".32"/>
+                    <stop offset="1" stop-color="#56C8E0" stop-opacity="0"/>
+                  </linearGradient>
+                  <clipPath id="f-odkryti"><rect class="f-krivka-opona" x="0" y="0" width="556" height="250"/></clipPath>
+                </defs>
+                <g clip-path="url(#f-odkryti)">
+                  <path d="M20 30 L53.4 63.2 L110.9 101.7 L216.7 161.1 L307.7 205.3 L536 220 V250 H20 Z" fill="url(#f-vypln)"/>
+                  <path d="M20 30 L53.4 63.2 L110.9 101.7 L216.7 161.1 L307.7 205.3 L536 220" fill="none" stroke="#56C8E0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+                </g>
+              </svg>
+              <span class="f-bod" style="left:3.6%;top:12%" data-kg="165" data-den="23. 5. 2021" data-x="20"><b>165</b></span>
+              <span class="f-bod" style="left:9.6%;top:25.3%" data-kg="158" data-den="10. 6. 2021" data-x="53.4"><b>158</b></span>
+              <span class="f-bod" style="left:19.95%;top:40.7%" data-kg="149,9" data-den="11. 7. 2021" data-x="110.9"><b>149,9</b></span>
+              <span class="f-bod" style="left:38.97%;top:64.4%" data-kg="137,4" data-den="6. 9. 2021" data-x="216.7"><b>137,4</b></span>
+              <span class="f-bod" style="left:55.34%;top:82.1%" data-kg="128,1" data-den="25. 10. 2021" data-x="307.7"><b>128,1</b></span>
+              <span class="f-bod f-bod-konec" style="left:96.4%;top:88%" data-kg="125" data-den="25. 2. 2022" data-x="536"><b>125</b></span>
+            </div>
+            <figcaption>Šest skutečných měření od&nbsp;května 2021 do&nbsp;února 2022</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <div class="f-dva">
+        <article class="f-pripad fade-in">
+          <div class="f-fotky f-fotky-2">
+            <img src="../img/funnel/radek-pred.webp" alt="Radek s kaprem před začátkem spolupráce" width="630" height="840" loading="lazy" decoding="async">
+            <img src="../img/funnel/radek-po.webp" alt="Radek s kaprem po třech měsících" width="536" height="715" loading="lazy" decoding="async">
+          </div>
+          <div class="f-popisky f-fotky-2"><span>před</span><span>po 3 měsících</span></div>
+          <div class="f-pripad-hlava"><h3>Radek</h3><p><span>celkem</span> −30&nbsp;kg</p></div>
+          <p>Nejdřív hubnul sám a&nbsp;jídelníček mu nesedl. Mezi oběma kapry jsou tři měsíce. Celkem se mnou shodil dalších 30&nbsp;kilo a&nbsp;dostal se na&nbsp;svou cílovou váhu.</p>
+        </article>
+
+        <article class="f-pripad fade-in">
+          <div class="f-fotky f-fotky-3">
+            <img src="../img/funnel/martin-1.webp" alt="Martin prvního dubna" width="358" height="582" loading="lazy" decoding="async">
+            <img src="../img/funnel/martin-2.webp" alt="Martin sedmého června" width="357" height="580" loading="lazy" decoding="async">
+            <img src="../img/funnel/martin-3.webp" alt="Martin jedenáctého listopadu" width="359" height="584" loading="lazy" decoding="async">
+          </div>
+          <div class="f-popisky f-fotky-3"><span>1. dubna</span><span>7. června</span><span>11. listopadu</span></div>
+          <div class="f-pripad-hlava"><h3>Martin</h3><p>−9&nbsp;kg</p></div>
+          <p>Cvičit uměl, tak jsme upravili jen jídlo. Za&nbsp;dva měsíce šlo dolů 9&nbsp;kilo.</p>
+        </article>
       </div>
 
-      <div class="benefits-grid benefits-grid-3 fade-in-stagger">
-        <div class="benefit-card">
-          <div class="benefit-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="12" y2="18"/></svg></div>
-          <h3 class="benefit-title">Týdenní tréninkový plán</h3>
-          <p class="benefit-desc">Každý týden nový plán přizpůsobený tvému progresu. Na&nbsp;míru tvým cílům, kondici a&nbsp;možnostem, vždy aktuální.</p>
+      <div class="f-dalku fade-in">
+        <div class="f-dalku-text">
+          <h3>Na&nbsp;dálku to vypadá takhle</h3>
+          <p>Pošleš mi čísla, já odpovím a&nbsp;když je potřeba, upravím jídelníček.</p>
+        </div>
+        <figure>
+          <img src="../img/funnel/zprava-duben.webp" alt="Snímek zpráv. Adam chválí tempo čtyři kila za měsíc a radí nic neměnit. Klientka odpovídá, že jí jídlo, které jí chutná, a že je mu vděčná." width="934" height="642" loading="lazy" decoding="async">
+          <figcaption><strong>−3,9&nbsp;kg za&nbsp;4&nbsp;týdny</strong> duben 2026</figcaption>
+        </figure>
+        <figure>
+          <img src="../img/funnel/zprava-rijen.webp" alt="Snímek zprávy od klientky. Po pěti týdnech s jídelníčkem má dole tři a půl kila a má radost." width="1088" height="571" loading="lazy" decoding="async">
+          <figcaption><strong>−3,5&nbsp;kg za&nbsp;5&nbsp;týdnů</strong> jen jídelníček, zatím bez posilování, říjen 2026</figcaption>
+        </figure>
+      </div>
+
+      <div class="f-rada" tabindex="0" role="group" aria-label="Další klienti">
+        <article class="f-pripad">
+          <div class="f-fotky f-fotky-2">
+            <img src="../img/funnel/julca-pred.webp" alt="Julča před začátkem spolupráce" width="528" height="1066" loading="lazy" decoding="async">
+            <img src="../img/funnel/julca-po.webp" alt="Julča po roce" width="528" height="1066" loading="lazy" decoding="async">
+          </div>
+          <div class="f-pripad-hlava"><h3>Julča</h3><p>+2&nbsp;kg</p></div>
+          <p>Hubnout nechtěla. Po&nbsp;roce má pevnější a&nbsp;silnější postavu.</p>
+        </article>
+        <article class="f-pripad">
+          <div class="f-fotky"><img src="../img/funnel/pavel.webp" alt="Adam a Pavel v posilovně" width="688" height="832" loading="lazy" decoding="async"></div>
+          <div class="f-pripad-hlava"><h3>Pavel</h3><p>−22&nbsp;kg</p></div>
+          <p>Za&nbsp;devět měsíců. A&nbsp;nahoře k&nbsp;tomu přibral svaly.</p>
+        </article>
+        <article class="f-pripad">
+          <div class="f-fotky"><img src="../img/funnel/paja.webp" alt="Pája s Adamem v posilovně" width="860" height="1041" loading="lazy" decoding="async"></div>
+          <div class="f-pripad-hlava"><h3>Pája</h3><p>10&nbsp;měsíců</p></div>
+          <p>A&nbsp;ani jeden vynechaný trénink.</p>
+        </article>
+        <article class="f-pripad">
+          <div class="f-fotky f-fotky-2">
+            <img src="../img/funnel/martin-starsi-pred.webp" alt="Druhý Martin před začátkem spolupráce" width="538" height="1080" loading="lazy" decoding="async">
+            <img src="../img/funnel/martin-starsi-po.webp" alt="Druhý Martin po pěti měsících" width="532" height="1068" loading="lazy" decoding="async">
+          </div>
+          <div class="f-pripad-hlava"><h3>Martin</h3><p>−4&nbsp;kg</p></div>
+          <p>Za&nbsp;pět měsíců, a&nbsp;postava je pevnější.</p>
+        </article>
+      </div>
+
+      <div class="f-mereni fade-in">
+        <h3>Další čísla z&nbsp;měření</h3>
+        <dl>
+          <div><dt>Zuzka <span>po 5&nbsp;týdnech</span></dt><dd><span>124 → 117,6</span> <strong>−6,4&nbsp;kg</strong></dd></div>
+          <div><dt>Tomáš <span>po 4&nbsp;týdnech</span></dt><dd><span>91,5 → 88,2</span> <strong>−3,3&nbsp;kg</strong></dd></div>
+          <div><dt>Dominik <span>po 3&nbsp;měsících</span></dt><dd><span>115 → 110</span> <strong>−5&nbsp;kg</strong></dd></div>
+        </dl>
+      </div>
+
+      <div class="f-akce fade-in">
+        <a href="#cta" class="btn btn-primary btn-lg" data-odkud="pripady">Chci začít</a>
+        <p>Jsou to skutečná čísla konkrétních lidí. Tvoje tempo záleží na&nbsp;tom, kde začínáš a&nbsp;jak plán dodržíš.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== 3. PROČ TO NEVYDRŽELO ====== -->
+  <section class="f-sekce f-tmava f-proc" id="proc">
+    <div class="container">
+      <div class="f-proc-text">
+        <h2>Proč ti to zatím nevydrželo</h2>
+        <p class="f-radky">
+          <span>První týdny to jde samo.</span>
+          <span>Pak vypadne jeden trénink.</span>
+          <span>Potom další. A&nbsp;nikdo si toho nevšimne.</span>
+          <span>Za&nbsp;měsíc začínáš odznova.</span>
+          <span class="f-zlom">Já si toho všimnu.</span>
+        </p>
+      </div>
+      <figure class="f-pohlidat">
+        <img src="../img/funnel/adam-pohlidat.webp" alt="Adamova aplikace, seznam Pohlídat. Lucie Malá vynechala dva ze tří tréninků za poslední týden a čtyři dny nic nezapsala." width="900" height="421" loading="lazy" decoding="async">
+        <figcaption>Tréninky si odškrtáváš v&nbsp;telefonu. Když něco vypadne, vyskočí mi to a&nbsp;napíšu ti. <span>Ukázka z&nbsp;aplikace, Lucie je vymyšlená.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ====== 4. TVŮJ TÝDEN ====== -->
+  <section class="f-sekce f-seda" id="tyden">
+    <div class="container">
+      <header class="f-hlava fade-in">
+        <h2>Tvůj týden se mnou</h2>
+        <p>Všechno najdeš v&nbsp;telefonu, v&nbsp;jedné aplikaci.</p>
+      </header>
+
+      <div class="f-tyden" data-tyden>
+        <div class="f-telefon-obal">
+          <div class="f-telefon">
+            <img class="je" data-obr="0" src="../img/funnel/app-dnes.webp" alt="Aplikace: dnešní trénink Nohy a ramena, oběd a přehled týdne" width="640" height="1385" loading="lazy" decoding="async">
+            <img data-obr="1" src="../img/funnel/app-serie-0.webp" alt="Aplikace: trénink s předepsanými váhami a sériemi" width="640" height="1385" loading="lazy" decoding="async">
+            <img data-obr="1b" src="../img/funnel/app-serie-1.webp" alt="" width="640" height="1385" loading="lazy" decoding="async">
+            <img data-obr="1c" src="../img/funnel/app-serie-2.webp" alt="" width="640" height="1385" loading="lazy" decoding="async">
+            <img data-obr="2" src="../img/funnel/app-jidlo.webp" alt="Aplikace: jídelníček na den s gramy a tlačítky Snědeno, Zaměnit a Vynechat" width="640" height="1385" loading="lazy" decoding="async">
+            <img data-obr="3" src="../img/funnel/app-zpravy.webp" alt="Aplikace: zprávy s Adamem o jídle a tréninku" width="640" height="1385" loading="lazy" decoding="async">
+            <img data-obr="4" src="../img/funnel/app-kontrola.webp" alt="Aplikace: týdenní kontrola s fotkami a pěti otázkami" width="640" height="1385" loading="lazy" decoding="async">
+            <img data-obr="5" src="../img/funnel/adam-klient.webp" alt="Adamův pohled: váha, tréninky za 14 dní a poslední kontrola klientky" width="640" height="1385" loading="lazy" decoding="async">
+          </div>
         </div>
 
-        <div class="benefit-card">
-          <div class="benefit-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></div>
-          <h3 class="benefit-title">Videa ke&nbsp;cvikům</h3>
-          <p class="benefit-desc">Ke&nbsp;každému cviku dostaneš ukázkové video se&nbsp;správnou technikou. Budeš přesně vědět, jak na&nbsp;to.</p>
+        <ol class="f-kroky">
+          <li><button type="button" class="f-tyden-krok" aria-pressed="true"><span class="f-kdy">Pondělí</span><span class="f-co"><strong>Máš hotový plán</strong>Otevřeš a&nbsp;víš, co dnes cvičit a&nbsp;co jíst.</span></button></li>
+          <li><button type="button" class="f-tyden-krok" aria-pressed="false"><span class="f-kdy">Trénink</span><span class="f-co"><strong>Odškrtáváš série</strong>Vidíš svoje váhy z&nbsp;minula a&nbsp;u&nbsp;každého cviku techniku.</span></button></li>
+          <li><button type="button" class="f-tyden-krok" aria-pressed="false"><span class="f-kdy">Jídlo</span><span class="f-co"><strong>Jíš, co ti chutná</strong>Gramy jsou spočítané. Co nemáš doma, vyměníš.</span></button></li>
+          <li><button type="button" class="f-tyden-krok" aria-pressed="false"><span class="f-kdy">Kdykoliv</span><span class="f-co"><strong>Napíšeš mi</strong>Odpovídám většinou ještě ten den.</span></button></li>
+          <li><button type="button" class="f-tyden-krok" aria-pressed="false"><span class="f-kdy">Neděle</span><span class="f-co"><strong>Krátká kontrola</strong>Pět otázek a&nbsp;míry. Podle nich upravím další týden.</span></button></li>
+          <li><button type="button" class="f-tyden-krok" aria-pressed="false"><span class="f-kdy">A&nbsp;já</span><span class="f-co"><strong>Vidím, jak ti to jde</strong>Tréninky, váhu i&nbsp;jídlo mám ve&nbsp;svém telefonu.</span></button></li>
+        </ol>
+      </div>
+      <p class="f-drobne">Ukázka z&nbsp;aplikace, Petra je vymyšlená klientka.</p>
+    </div>
+  </section>
+
+  <!-- ====== 5. KDO TĚ POVEDE ====== -->
+  <section class="f-sekce f-tmava" id="o-adamovi">
+    <div class="container f-kdo">
+      <img class="f-kdo-foto fade-in" src="../img/funnel/adam-portret.webp" srcset="../img/funnel/adam-portret-700.webp 700w, ../img/funnel/adam-portret.webp 1100w" sizes="(max-width: 860px) 92vw, 540px" alt="Adam Jirsa, osobní trenér, v posilovně" width="1100" height="1045" loading="lazy" decoding="async">
+      <div class="f-kdo-text fade-in">
+        <h2>Kdo tě povede</h2>
+        <p>Jsem Adam, osobní trenér a&nbsp;výživový poradce. Osobně trénuju v&nbsp;Hypertrophy Gym v&nbsp;Pelhřimově, online tě povedu odkudkoliv.</p>
+        <blockquote>Chci, aby online spolupráce byla jako s&nbsp;osobním trenérem, který se o&nbsp;tebe opravdu zajímá.</blockquote>
+        <ol class="f-cesta">
+          <li><strong>16&nbsp;let</strong> začínám s&nbsp;fitness</li>
+          <li><strong>18&nbsp;let</strong> vím, že chci trénovat lidi</li>
+          <li><strong>22&nbsp;let</strong> trenérský kurz a&nbsp;první klienti</li>
+          <li><strong>dnes</strong> přes 100&nbsp;klientů</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== 6. RECENZE ====== -->
+  <section class="f-sekce" id="recenze">
+    <div class="container">
+      <header class="f-hlava fade-in">
+        <h2>Co o&nbsp;mně říkají klienti</h2>
+        <p>Na&nbsp;Googlu mám 5,0. <a href="https://www.google.com/maps/search/?api=1&amp;query=Adam+Jirsa+osobn%C3%AD+tren%C3%A9r+Pelh%C5%99imov" target="_blank" rel="noopener">Recenze na&nbsp;Googlu</a></p>
+      </header>
+
+      <div class="f-recenze" tabindex="0" role="group" aria-label="Recenze klientů">
+        <figure class="f-rec">
+          <blockquote>Já chodím k&nbsp;Adamovi od&nbsp;ledna letošního roku a&nbsp;za&nbsp;mě mohu jenom doporučit. Chodím s&nbsp;kamarádkou (ve&nbsp;dvou se to lépe táhne), takže je i&nbsp;sranda, ale on nás nešetří (a&nbsp;to je dobře), <mark>jeho „to dáš“ slyším někdy i&nbsp;ve&nbsp;snu,</mark> je dobrej, už jsme si u&nbsp;něj zvýšily s&nbsp;Pájou dávku.</blockquote>
+          <figcaption><img src="../img/web/avatar-pavla-b.webp" alt="" width="44" height="44" loading="lazy"><span><strong>Pavla Beranová</strong>Facebook, říjen 2025</span></figcaption>
+        </figure>
+        <figure class="f-rec">
+          <blockquote>Nejlepší osobní trenér. Doporučuji, <mark>je to srdcař a&nbsp;umí pořádně zamakat.</mark> Dovedl mě pravidelným tréninkem ke&nbsp;skvělým výsledkům. Super kondici, zdravotní problémy fuč a&nbsp;navíc 10&nbsp;kg dole.</blockquote>
+          <figcaption><img src="../img/web/avatar-pavlina.webp" alt="" width="44" height="44" loading="lazy"><span><strong>Pavlína Skalová</strong>Facebook, březen 2026</span></figcaption>
+        </figure>
+        <figure class="f-rec">
+          <blockquote>S&nbsp;Adamem chodím cvičit třičtvrtě roku a&nbsp;jsem moc ráda, že jsem narazila zrovna na&nbsp;něj. Na&nbsp;začátku důkladně vysvětluje a&nbsp;ukazuje techniku, dokáže dobře motivovat, když už nemůžu, tréninky jsou pestré a&nbsp;sedli jsme si i&nbsp;lidsky, takže je legrace. <mark>Věřím, že i&nbsp;díky Adamovi u&nbsp;cvičení zůstanu snad už napořád, protože mě to fakt chytlo!</mark></blockquote>
+          <figcaption><img src="../img/web/avatar-klara.webp" alt="" width="44" height="44" loading="lazy"><span><strong>Klára Dvořáková</strong>Google</span></figcaption>
+        </figure>
+        <figure class="f-rec">
+          <blockquote>Můžu jedině doporučit. Oceňuji jeho profesionální a&nbsp;zároveň lidský přístup – <mark>vždy mě dokáže namotivovat, ale zároveň respektuje moje možnosti.</mark> Tréninky jsou pestré a&nbsp;dávají smysl, nic není nahodilé. Spolupráce s&nbsp;ním mě baví a&nbsp;posouvá dál.</blockquote>
+          <figcaption><img src="../img/web/avatar-jana.webp" alt="" width="44" height="44" loading="lazy"><span><strong>Jana Doležalová</strong>Google</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== 7. CENA ====== -->
+  <section class="f-sekce f-seda" id="cenik">
+    <div class="container">
+      <header class="f-hlava fade-in">
+        <h2>Měsíc vedení zhruba za&nbsp;cenu čtyř tréninků</h2>
+      </header>
+
+      <div class="f-cena">
+        <div class="f-mesice" data-mesice>
+          <div class="f-mesic-blok">
+            <div class="f-mesic" aria-hidden="true"><i></i><i class="p" style="--i:0"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="p" style="--i:1"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="p" style="--i:2"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="p" style="--i:3"></i><i></i><i></i><i></i><i></i><i></i></div>
+            <p><strong>Osobní trénink jednou týdně</strong>4&nbsp;hodiny se mnou za&nbsp;2&nbsp;400&nbsp;Kč</p>
+          </div>
+          <div class="f-mesic-blok">
+            <div class="f-mesic" aria-hidden="true"><i class="p" style="--i:0"></i><i class="p" style="--i:1"></i><i class="p" style="--i:2"></i><i class="p" style="--i:3"></i><i class="p" style="--i:4"></i><i class="p" style="--i:5"></i><i class="p" style="--i:6"></i><i class="p" style="--i:7"></i><i class="p" style="--i:8"></i><i class="p" style="--i:9"></i><i class="p" style="--i:10"></i><i class="p" style="--i:11"></i><i class="p" style="--i:12"></i><i class="p" style="--i:13"></i><i class="p" style="--i:14"></i><i class="p" style="--i:15"></i><i class="p" style="--i:16"></i><i class="p" style="--i:17"></i><i class="p" style="--i:18"></i><i class="p" style="--i:19"></i><i class="p" style="--i:20"></i><i class="p" style="--i:21"></i><i class="p" style="--i:22"></i><i class="p" style="--i:23"></i><i class="p" style="--i:24"></i><i class="p" style="--i:25"></i><i class="p" style="--i:26"></i><i class="p" style="--i:27"></i></div>
+            <p><strong>Online koučink</strong>plán i&nbsp;jídelníček na&nbsp;každý den, zprávy kdykoliv</p>
+          </div>
         </div>
 
-        <div class="benefit-card">
-          <div class="benefit-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
-          <h3 class="benefit-title">Stravovací plán</h3>
-          <p class="benefit-desc">Jídelníček na&nbsp;míru tvým potřebám a&nbsp;preferencím. Žádné hladovění. Funkční plán, který podpoří tvoje výsledky.</p>
-        </div>
-
-        <div class="benefit-card">
-          <div class="benefit-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></div>
-          <h3 class="benefit-title">Suplementační doporučení</h3>
-          <p class="benefit-desc">Aby tvé tělo mělo vše pro výkon a&nbsp;regeneraci. Doporučím přesně to, co dává pro tebe smysl.</p>
-        </div>
-
-        <div class="benefit-card">
-          <div class="benefit-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
-          <h3 class="benefit-title">Pravidelné kontroly</h3>
-          <p class="benefit-desc">Probereme tvůj progres, upravíme trénink i&nbsp;stravu. Přes zprávy nebo online hovor, jak ti vyhovuje.</p>
-        </div>
-
-        <div class="benefit-card">
-          <div class="benefit-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
-          <h3 class="benefit-title">Průběžná podpora</h3>
-          <p class="benefit-desc">Máš podporu vždy, když ji potřebuješ. Napiš mi přes WhatsApp nebo Instagram – odpovím ten den.</p>
+        <div class="f-cenovka fade-in">
+          <p class="f-castka"><strong>2&nbsp;500&nbsp;Kč</strong> měsíčně</p>
+          <ul>
+            <li>Tréninkový plán, který každý týden upravím podle toho, jak ti to jde</li>
+            <li>Videa s&nbsp;technikou ke&nbsp;každému cviku</li>
+            <li>Jídelníček na&nbsp;míru z&nbsp;jídel, která ti chutnají</li>
+            <li>Kontrola každý týden, když chceš, i&nbsp;přes videohovor</li>
+            <li>Zprávy kdykoliv</li>
+            <li>Rada, které doplňky stravy mají smysl</li>
+          </ul>
+          <a href="#cta" class="btn btn-primary btn-lg" data-odkud="cena">Chci začít</a>
+          <p class="f-bez">Bez závazku, platíš měsíc od&nbsp;měsíce. První konzultace je zdarma.</p>
         </div>
       </div>
     </div>
   </section>
 
-
-  <!-- ====== JAK TO FUNGUJE ====== -->
-  <section class="process diagonal-top" id="jak-to-funguje">
+  <!-- ====== 8. SEDNE / NESEDNE, OTÁZKY ====== -->
+  <section class="f-sekce" id="faq">
     <div class="container">
-      <div class="section-header fade-in">
-        <h2 class="section-title">4&nbsp;kroky k&nbsp;online spolupráci</h2>
-        <p class="section-subtitle">Jednoduché. Žádná byrokracie, žádné závazky na&nbsp;rok.</p>
-      </div>
-
-      <div class="process-timeline fade-in-stagger">
-        <div class="process-step">
-          <div class="process-step-number">1</div>
-          <h3 class="process-step-title">Vyplň dotazník</h3>
-          <p class="process-step-desc">Klikni na&nbsp;„Chci začít“ a&nbsp;vyplň krátký dotazník. Řekni mi, co chceš změnit.</p>
+      <div class="f-sedne fade-in">
+        <div>
+          <h2>Sedne ti to, když</h2>
+          <ul>
+            <li>začínáš a&nbsp;nechceš to zkoušet naslepo</li>
+            <li>cvičíš, ale poslední měsíce se nikam neposouváš</li>
+            <li>chceš jíst normálně a&nbsp;přitom vědět kolik</li>
+          </ul>
         </div>
-
-        <div class="process-step">
-          <div class="process-step-number">2</div>
-          <h3 class="process-step-title">Vstupní konzultace</h3>
-          <p class="process-step-desc">Probereme tvoje cíle, kondici, zkušenosti a&nbsp;časové možnosti. Úplně zdarma.</p>
-        </div>
-
-        <div class="process-step">
-          <div class="process-step-number">3</div>
-          <h3 class="process-step-title">Plán na míru</h3>
-          <p class="process-step-desc">Dostaneš kompletní tréninkový a&nbsp;stravovací plán přesně na&nbsp;míru tvým potřebám.</p>
-        </div>
-
-        <div class="process-step">
-          <div class="process-step-number">4</div>
-          <h3 class="process-step-title">Trénuješ a&nbsp;reportuješ</h3>
-          <p class="process-step-desc">Trénuješ podle plánu, pravidelně mi posíláš update. Já průběžně upravuji a&nbsp;posouvám tě dál.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ====== PRO KOHO ====== -->
-  <section class="benefits" id="pro-koho">
-    <div class="container">
-      <div class="section-header fade-in">
-        <h2 class="section-title">Je online koučink pro tebe?</h2>
-        <p class="section-subtitle">Online spolupráce je skvělá volba pro všechny, kdo chtějí systematicky pracovat na&nbsp;své postavě, kondici a&nbsp;zdraví, ale zároveň si chtějí zachovat flexibilitu.</p>
-      </div>
-
-      <div class="benefits-grid fade-in-stagger">
-        <div class="benefit-card">
-          <div class="benefit-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
-          <h3 class="benefit-title">Nemůžeš chodit na&nbsp;osobní tréninky</h3>
-          <p class="benefit-desc">Preferuješ cvičení samostatně, ale chceš mít jistotu, že postupuješ správně a&nbsp;efektivně.</p>
-        </div>
-
-        <div class="benefit-card">
-          <div class="benefit-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
-          <h3 class="benefit-title">Jsi z&nbsp;jiného města</h3>
-          <p class="benefit-desc">Nemusíš bydlet v&nbsp;Pelhřimově. Online spolupráce funguje odkudkoliv v&nbsp;Česku i&nbsp;ve&nbsp;světě.</p>
-        </div>
-
-        <div class="benefit-card">
-          <div class="benefit-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
-          <h3 class="benefit-title">Chceš trénovat vlastním tempem</h3>
-          <p class="benefit-desc">Trénuješ kdy a&nbsp;kde ti to vyhovuje. Dostaneš odborné vedení bez pevných termínů.</p>
-        </div>
-
-        <div class="benefit-card">
-          <div class="benefit-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
-          <h3 class="benefit-title">Chceš výsledky jako při osobních trénincích</h3>
-          <p class="benefit-desc">Získáš kompletní plán a&nbsp;vedení, které ti pomůže dosahovat výsledků stejně efektivně.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ====== PROMĚNY KLIENTŮ ====== -->
-  <section class="transformations" id="promeny">
-    <div class="container">
-      <div class="section-header fade-in">
-        <h2 class="section-title">I&nbsp;online to funguje</h2>
-        <p class="section-subtitle">Tyhle proměny jsou důkaz, že se správným plánem a&nbsp;vedením dosáhneš výsledků odkudkoliv.</p>
-      </div>
-
-      <div class="transformations-grid fade-in-stagger">
-        <div class="transformation-card">
-          <div class="transformation-image">
-            <span class="transformation-badge">−40 kg</span>
-            <img src="../img/web/promena-2-720.webp" srcset="../img/web/promena-2-480.webp 480w, ../img/web/promena-2-720.webp 720w" sizes="(max-width: 640px) 90vw, 400px" alt="Proměna klienta Miloš, 9 měsíců, −40 kg" width="1080" height="1080" loading="lazy">
-          </div>
-          <div class="transformation-content">
-            <h3 class="transformation-name">Miloš</h3>
-            <p class="transformation-result">9 měsíců, −21 cm pas</p>
-            <p class="transformation-desc">100% odhodlání, dodržování jídelníčku a&nbsp;tréninku. Výsledek mluví sám za&nbsp;sebe.</p>
-          </div>
-        </div>
-
-        <div class="transformation-card">
-          <div class="transformation-image">
-            <span class="transformation-badge">−30 kg</span>
-            <img src="../img/web/promena-4-720.webp" srcset="../img/web/promena-4-480.webp 480w, ../img/web/promena-4-720.webp 720w" sizes="(max-width: 640px) 90vw, 400px" alt="Proměna klienta Radek, −30 kg" width="1080" height="1080" loading="lazy">
-          </div>
-          <div class="transformation-content">
-            <h3 class="transformation-name">Radek</h3>
-            <p class="transformation-result">Správný plán + tréninky</p>
-            <p class="transformation-desc">Nastavili jsme stravovací plán a&nbsp;vrhli se na&nbsp;tréninky. Společně dal dolů 30&nbsp;kg.</p>
-          </div>
-        </div>
-
-        <div class="transformation-card">
-          <div class="transformation-image">
-            <span class="transformation-badge">−22 kg</span>
-            <img src="../img/web/promena-5-720.webp" srcset="../img/web/promena-5-480.webp 480w, ../img/web/promena-5-720.webp 720w" sizes="(max-width: 640px) 90vw, 400px" alt="Proměna klienta Pavel, −22 kg" width="1080" height="1080" loading="lazy">
-          </div>
-          <div class="transformation-content">
-            <h3 class="transformation-name">Pavel</h3>
-            <p class="transformation-result">Od listopadu, svaly nahoře</p>
-            <p class="transformation-desc">Stačilo osekat jídlo a&nbsp;přidat pohyb. Pavel nevynechá ani jeden trénink.</p>
-          </div>
+        <div class="f-nesedne">
+          <h2>Nesedne ti to, když</h2>
+          <ul>
+            <li>čekáš výsledek za&nbsp;dva týdny</li>
+            <li>chceš jen poslat plán a&nbsp;dál to řešit bez kontroly</li>
+            <li>se ti nechce zapisovat tréninky a&nbsp;jídlo</li>
+          </ul>
         </div>
       </div>
 
-      <div class="transformations-grid fade-in-stagger" id="more-transformations" hidden>
-        <div class="transformation-card">
-          <div class="transformation-image">
-            <span class="transformation-badge">−4 kg</span>
-            <img src="../img/web/promena-1-720.webp" srcset="../img/web/promena-1-480.webp 480w, ../img/web/promena-1-720.webp 720w" sizes="(max-width: 640px) 90vw, 400px" alt="Proměna klienta Martin, 5 měsíců spolupráce" width="1080" height="1080" loading="lazy">
-          </div>
-          <div class="transformation-content">
-            <h3 class="transformation-name">Martin</h3>
-            <p class="transformation-result">5 měsíců spolupráce</p>
-            <p class="transformation-desc">Tělo se zpevnilo, nabrala se svalová hmota. Martin je dříč na&nbsp;100&nbsp;%.</p>
-          </div>
-        </div>
-
-        <div class="transformation-card">
-          <div class="transformation-image">
-            <span class="transformation-badge">−9 kg</span>
-            <img src="../img/web/promena-3-720.webp" srcset="../img/web/promena-3-480.webp 480w, ../img/web/promena-3-720.webp 720w" sizes="(max-width: 640px) 90vw, 400px" alt="Proměna klienta Martin, 2 měsíce, forma před létem" width="1080" height="815" loading="lazy">
-          </div>
-          <div class="transformation-content">
-            <h3 class="transformation-name">Martin</h3>
-            <p class="transformation-result">2 měsíce, forma před létem</p>
-            <p class="transformation-desc">Úprava jídelníčku a&nbsp;sekání formy. Po&nbsp;létě lehká nabíračka, krásný progres.</p>
-          </div>
-        </div>
-
-        <div class="transformation-card">
-          <div class="transformation-image">
-            <span class="transformation-badge">Od ledna</span>
-            <img src="../img/web/promena-6-cela-720.webp" width="720" height="949" alt="Proměna klientky Pája" loading="lazy">
-          </div>
-          <div class="transformation-content">
-            <h3 class="transformation-name">Pája</h3>
-            <p class="transformation-result">Nevynechala jediný trénink</p>
-            <p class="transformation-desc">Jede naplno, nešetří se a&nbsp;ten progres je fakt znát. Na trénincích vždycky sranda.</p>
-          </div>
-        </div>
-      </div>
-
-      <div style="text-align: center; margin-top: var(--space-2xl);" id="show-more-wrap">
-        <button class="btn btn-outline" id="show-more-transformations">Zobrazit všechny proměny</button>
-      </div>
-
-      <!-- Recenze -->
-      <div class="testimonials-inline fade-in" id="recenze">
-        <div class="section-header">
-          <h2 class="section-title">Co o&nbsp;mně říkají klienti</h2>
-        </div>
-
-        <div class="testimonials-slider">
-          <div class="testimonials-track" id="testimonials-track">
-
-            <div class="testimonial-card">
-              <div class="testimonial-header">
-                <img src="../img/web/avatar-klara.webp" alt="Klára Dvořáková" class="testimonial-avatar" width="56" height="56" loading="lazy">
-                <div class="testimonial-meta">
-                  <h4 class="testimonial-name">Klára Dvořáková</h4>
-                  <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                  <span class="testimonial-source">Google</span>
-                </div>
-              </div>
-              <p class="testimonial-text">S&nbsp;Adamem chodím cvičit tři čtvrtě roku a&nbsp;jsem moc ráda, že jsem narazila zrovna na&nbsp;něj. Na&nbsp;začátku důkladně vysvětluje a&nbsp;ukazuje techniku, dokáže dobře motivovat, tréninky jsou pestré a&nbsp;sedli jsme si i&nbsp;lidsky, takže je legrace.</p>
+      <div class="f-otazky">
+        <h2 class="fade-in">Na&nbsp;co se lidi ptají</h2>
+        <div class="services-accordion fade-in">
+          <div class="service-accordion-item">
+            <div class="service-accordion-header" role="button" tabindex="0" aria-expanded="false">
+              <div class="service-accordion-info"><h3 class="service-accordion-name">Potřebuju posilovnu?</h3></div>
+              <span class="service-accordion-toggle" aria-hidden="true">+</span>
             </div>
-
-            <div class="testimonial-card">
-              <div class="testimonial-header">
-                <img src="../img/web/avatar-jana.webp" alt="Jana Doležalová" class="testimonial-avatar" width="56" height="56" loading="lazy">
-                <div class="testimonial-meta">
-                  <h4 class="testimonial-name">Jana Doležalová</h4>
-                  <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                  <span class="testimonial-source">Google</span>
-                </div>
-              </div>
-              <p class="testimonial-text">Můžu jedině doporučit. Oceňuji jeho profesionální a&nbsp;zároveň lidský přístup – vždy mě dokáže namotivovat, ale zároveň respektuje moje možnosti. Tréninky jsou pestré a&nbsp;dávají smysl, nic není nahodilé.</p>
-            </div>
-
-            <div class="testimonial-card">
-              <div class="testimonial-header">
-                <img src="../img/web/avatar-pavla-b.webp" alt="Pavla Beranová" class="testimonial-avatar" width="56" height="56" loading="lazy">
-                <div class="testimonial-meta">
-                  <h4 class="testimonial-name">Pavla Beranová</h4>
-                  <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                  <span class="testimonial-source">Facebook</span>
-                </div>
-              </div>
-              <p class="testimonial-text">K&nbsp;Adamovi chodím od&nbsp;ledna a&nbsp;za mě mohu jenom doporučit. Chodím s&nbsp;kamarádkou, takže je i&nbsp;sranda, ale on nás nešetří (a&nbsp;to je dobře). Je dobrej – už jsme si u&nbsp;něj zvýšily s&nbsp;Pájou dávku.</p>
-            </div>
-
-            <div class="testimonial-card">
-              <div class="testimonial-header">
-                <img src="../img/web/avatar-pavlina.webp" alt="Pavlína Skalová" class="testimonial-avatar" width="56" height="56" loading="lazy">
-                <div class="testimonial-meta">
-                  <h4 class="testimonial-name">Pavlína Skalová</h4>
-                  <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                  <span class="testimonial-source">Facebook</span>
-                </div>
-              </div>
-              <p class="testimonial-text">Nejlepší osobní trenér. Doporučuji – je to srdcař a&nbsp;umí pořádně zamakat. Dovedl mě pravidelným tréninkem ke&nbsp;skvělým výsledkům. Super kondici, zdravotní problémy pryč a&nbsp;navíc 10&nbsp;kg dole.</p>
-            </div>
-
+            <div class="service-accordion-body"><div class="service-accordion-body-inner"><p class="service-accordion-desc">Ne. Když do&nbsp;ní chodíš, využijeme ji naplno. Když cvičíš doma, postavím plán na&nbsp;tom, co máš, klidně jen na&nbsp;vlastní váze a&nbsp;karimatce.</p></div></div>
           </div>
-
-          <div class="testimonials-nav">
-            <button class="testimonials-btn testimonials-prev" aria-label="Předchozí recenze">&#8592;</button>
-            <div class="testimonials-dots" id="testimonials-dots"></div>
-            <button class="testimonials-btn testimonials-next" aria-label="Další recenze">&#8594;</button>
+          <div class="service-accordion-item">
+            <div class="service-accordion-header" role="button" tabindex="0" aria-expanded="false">
+              <div class="service-accordion-info"><h3 class="service-accordion-name">Jak často spolu budeme v&nbsp;kontaktu?</h3></div>
+              <span class="service-accordion-toggle" aria-hidden="true">+</span>
+            </div>
+            <div class="service-accordion-body"><div class="service-accordion-body-inner"><p class="service-accordion-desc">Nejmíň jednou týdně projdeme, jak to jde, a&nbsp;upravím plán. Mezitím mi můžeš kdykoliv napsat, odpovídám prakticky denně.</p></div></div>
+          </div>
+          <div class="service-accordion-item">
+            <div class="service-accordion-header" role="button" tabindex="0" aria-expanded="false">
+              <div class="service-accordion-info"><h3 class="service-accordion-name">Kdy uvidím výsledky?</h3></div>
+              <span class="service-accordion-toggle" aria-hidden="true">+</span>
+            </div>
+            <div class="service-accordion-body"><div class="service-accordion-body-inner"><p class="service-accordion-desc">Po&nbsp;dvou až třech týdnech bývá víc energie a&nbsp;lepší spánek. Na&nbsp;těle je to vidět obvykle za&nbsp;4 až 8&nbsp;týdnů, podle toho, kde začínáš a&nbsp;jak plán dodržíš. Zázraky neslibuju.</p></div></div>
+          </div>
+          <div class="service-accordion-item">
+            <div class="service-accordion-header" role="button" tabindex="0" aria-expanded="false">
+              <div class="service-accordion-info"><h3 class="service-accordion-name">Co když mi plán nesedne?</h3></div>
+              <span class="service-accordion-toggle" aria-hidden="true">+</span>
+            </div>
+            <div class="service-accordion-body"><div class="service-accordion-body-inner"><p class="service-accordion-desc">Řekneš a&nbsp;změním ho: cvik, jídlo i&nbsp;rozvrh. Platíš měsíc od&nbsp;měsíce, takže tě nic nedrží.</p></div></div>
+          </div>
+          <div class="service-accordion-item">
+            <div class="service-accordion-header" role="button" tabindex="0" aria-expanded="false">
+              <div class="service-accordion-info"><h3 class="service-accordion-name">Dá se to spojit s&nbsp;osobním tréninkem?</h3></div>
+              <span class="service-accordion-toggle" aria-hidden="true">+</span>
+            </div>
+            <div class="service-accordion-body"><div class="service-accordion-body-inner"><p class="service-accordion-desc">Ano. Když jsi z&nbsp;Pelhřimova nebo okolí, můžeš obojí kombinovat, nebo přejít na&nbsp;osobní tréninky v&nbsp;Hypertrophy Gym.</p></div></div>
+          </div>
+          <div class="service-accordion-item">
+            <div class="service-accordion-header" role="button" tabindex="0" aria-expanded="false">
+              <div class="service-accordion-info"><h3 class="service-accordion-name">Co bude, až odešlu dotazník?</h3></div>
+              <span class="service-accordion-toggle" aria-hidden="true">+</span>
+            </div>
+            <div class="service-accordion-body"><div class="service-accordion-body-inner"><p class="service-accordion-desc">Do&nbsp;24&nbsp;hodin se ozvu a&nbsp;domluvíme konzultaci. Je zdarma. Řekneš mi, co chceš, kde začínáš a&nbsp;jestli tě něco zdravotně omezuje. Když si sedneme, dostaneš přístup do&nbsp;aplikace a&nbsp;první plán.</p></div></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-
-  <!-- ====== O MNĚ ====== -->
-  <section class="about diagonal-top" id="o-adamovi">
+  <!-- ====== 9. PRVNÍ OTÁZKA DOTAZNÍKU ====== -->
+  <section class="f-sekce f-tmava f-zaver" id="cta">
     <div class="container">
-      <div class="about-text fade-in">
-        <h2 class="section-title" style="text-align:left;">Adam Jirsa</h2>
-        <p class="about-lead">Osobní trenér a&nbsp;výživový poradce s&nbsp;více než 10&nbsp;lety zkušeností. Trénuji v&nbsp;Hypertrophy Gym Pelhřimov a&nbsp;online vedu klienty po&nbsp;celém Česku.</p>
-        <p>Nejsem typ trenéra, co ti pošle generický plán a&nbsp;zmizí. Každý klient je pro mě individuální projekt. Chci vědět, co tě baví, co ti nejde a&nbsp;co tě motivuje.</p>
-        <p>Za&nbsp;10+ let jsem pomohl více než 100&nbsp;lidem dosáhnout jejich cílů: od&nbsp;hubnutí přes nabírání svalové hmoty po&nbsp;celkovou změnu životního stylu.</p>
-        <div class="about-highlights">
-          <div class="about-highlight">
-            <strong>10+</strong>
-            <span>let praxe</span>
-          </div>
-          <div class="about-highlight">
-            <strong>100+</strong>
-            <span>spokojených klientů</span>
-          </div>
-          <div class="about-highlight">
-            <strong>1:1</strong>
-            <span>individuální přístup</span>
-          </div>
-        </div>
-      </div>
-      <div class="about-image fade-in">
-        <img src="../img/web/adam-trenink-cela-800.webp" srcset="../img/web/adam-trenink-cela-500.webp 500w, ../img/web/adam-trenink-cela-800.webp 800w" sizes="(max-width: 768px) 92vw, 40vw" alt="Adam Jirsa, osobní trenér" width="600" height="750" loading="lazy">
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ====== CENÍK ====== -->
-  <section class="process diagonal-top" id="cenik">
-    <div class="container">
-      <div class="section-header fade-in">
-        <h2 class="section-title">Jednoduchý a&nbsp;férový</h2>
-        <p class="section-subtitle">Jeden balíček, ve&nbsp;kterém je všechno.<br>Žádné skryté poplatky.</p>
+      <div class="f-zaver-text">
+        <h2>Čeho chceš <span>dosáhnout?</span></h2>
+        <p>Vyber a&nbsp;pak už jen jedna otázka a&nbsp;kontakt. Do&nbsp;24&nbsp;hodin se ti ozvu a&nbsp;domluvíme konzultaci zdarma.</p>
+        <p class="f-primo">Radši zavoláš? <a href="tel:+420731613480">731&nbsp;613&nbsp;480</a><br>Nebo napiš na <a href="https://www.instagram.com/adam.jirsa.fit/" target="_blank" rel="noopener">Instagram</a>.</p>
       </div>
 
-      <div class="pricing-box fade-in">
-        <div class="pricing-box-label">Online koučink 1:1</div>
-        <div class="pricing-box-price">
-          <span class="pricing-box-amount">2 500 Kč</span>
-          <span class="pricing-box-period">/ měsíc</span>
-        </div>
+      <div class="f-prvni-otazka" hidden></div>
 
-        <ul class="pricing-box-features">
-          <li><span class="check"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Týdenní tréninkový plán dle progresu</li>
-          <li><span class="check"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Ukázková videa ke&nbsp;každému cviku</li>
-          <li><span class="check"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Stravovací plán na&nbsp;míru</li>
-          <li><span class="check"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Suplementační doporučení</li>
-          <li><span class="check"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Pravidelné kontroly a&nbsp;konzultace</li>
-          <li><span class="check"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Průběžná podpora přes zprávy i&nbsp;video</li>
-          <li><span class="check"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Úpravy plánu dle výsledků</li>
-          <li><span class="check"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Bez závazků, měsíc od&nbsp;měsíce</li>
-        </ul>
+      <!-- Celý formulář. Se skriptem se přesune do okna a ptá se po jedné otázce, bez skriptu zůstane tady. -->
+      <div class="contact-form-wrapper" id="dotaznik-obsah">
+        <form class="contact-form f-form" name="kontakt-online" method="POST" novalidate>
+          <fieldset class="f-otazka" data-krok="cil">
+            <legend>Čeho chceš dosáhnout?</legend>
+            <select id="goal" name="goal" aria-label="Čeho chceš dosáhnout?">
+              <option value="">Vyber cíl…</option>
+              <option value="hubnout">Zhubnout</option>
+              <option value="nabrat-svaly">Nabrat svaly</option>
+              <option value="zlepsit-kondici">Zlepšit kondici</option>
+              <option value="zdravejsi-styl">Žít zdravěji</option>
+              <option value="jiny-cil">Něco jiného</option>
+            </select>
+          </fieldset>
 
-        <a href="#cta" class="btn btn-primary btn-lg pricing-box-cta">Chci začít</a>
-      </div>
-    </div>
-  </section>
+          <fieldset class="f-otazka" data-krok="zkusenosti">
+            <legend>Jak jsi na&nbsp;tom teď?</legend>
+            <select id="zkusenosti" name="zkusenosti" aria-label="Jak jsi na tom teď?">
+              <option value="">Vyber…</option>
+              <option value="od-nuly">Začínám od nuly</option>
+              <option value="obcas">Cvičím občas</option>
+              <option value="pravidelne">Cvičím pravidelně</option>
+            </select>
+          </fieldset>
 
-
-  <!-- ====== KLIENTSKÁ ZÓNA ====== -->
-  <section class="benefits" id="zona-ukazka">
-    <div class="container">
-      <div class="section-header fade-in">
-        <h2 class="section-title">Klientská zóna: vše na&nbsp;jednom místě</h2>
-        <p class="section-subtitle">Po&nbsp;zahájení spolupráce dostaneš přístup do&nbsp;vlastní online zóny, kde najdeš svůj plán, historii pokroků a&nbsp;přímý kontakt se mnou.</p>
-      </div>
-
-      <div class="zona-preview fade-in">
-        <div class="zona-preview-browser">
-          <div class="zona-preview-dots">
-            <span></span><span></span><span></span>
-          </div>
-          <span class="zona-preview-url">adamjirsa.cz/zona</span>
-        </div>
-        <div class="zona-preview-content">
-          <div class="zona-preview-sidebar">
-            <div class="zona-preview-avatar">AJ</div>
-            <div class="zona-preview-menu-item active" data-tab="trenink"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="12" y2="18"/></svg> Tréninkový plán</div>
-            <div class="zona-preview-menu-item" data-tab="strava"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> Stravovací plán</div>
-            <div class="zona-preview-menu-item" data-tab="progres"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> Můj progres</div>
-            <div class="zona-preview-menu-item" data-tab="zpravy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> Zprávy</div>
-            <div class="zona-preview-menu-item" data-tab="videa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg> Videa ke cvikům</div>
-            <div class="zona-preview-menu-item" data-tab="checkin"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Týdenní check-in</div>
-          </div>
-          <div class="zona-preview-main">
-
-            <!-- TAB: Tréninkový plán -->
-            <div class="zona-tab active" id="zona-tab-trenink">
-              <h3>Tento týden: tréninkový plán</h3>
-              <div class="zona-preview-card">
-                <strong>Pondělí: hrudník a&nbsp;triceps</strong>
-                <p>Bench press 4×8 · Šikmá lavice 3×10 · Rozpažky 3×12 · French press 3×10 · Kliky na bradlech 3×max</p>
-              </div>
-              <div class="zona-preview-card">
-                <strong>Středa: záda a&nbsp;biceps</strong>
-                <p>Shyby 4×max · Přítahy kladky 3×10 · Jednoruční přítahy 3×12 · Bicepsový zdvih 3×10 · Kladivovky 3×12</p>
-              </div>
-              <div class="zona-preview-card">
-                <strong>Pátek: nohy a&nbsp;ramena</strong>
-                <p>Dřepy 4×8 · Leg press 3×12 · Výpady 3×10 · Tlaky na ramena 4×8 · Upažování 3×15</p>
-              </div>
-            </div>
-
-            <!-- TAB: Stravovací plán -->
-            <div class="zona-tab" id="zona-tab-strava">
-              <h3>Stravovací plán na tento týden</h3>
-              <div class="zona-preview-card">
-                <strong>Denní kalorie: 2 400 kcal</strong>
-                <p>Bílkoviny 160g · Sacharidy 260g · Tuky 80g</p>
-              </div>
-              <div class="zona-preview-card">
-                <strong>Snídaně · 450&nbsp;kcal</strong>
-                <p>Ovesné vločky 80g · whey protein 30g · banán 1&nbsp;ks · arašídové máslo 15g</p>
-                <p style="font-size: 0.75rem; color: var(--color-text-muted); margin-top: 4px;">B: 35g · S: 52g · T: 12g</p>
-              </div>
-              <div class="zona-preview-card">
-                <strong>Oběd · 650&nbsp;kcal</strong>
-                <p>Kuřecí prsa 180g · basmati rýže 100g (suchá) · brokolice 150g · olivový olej 10g</p>
-                <p style="font-size: 0.75rem; color: var(--color-text-muted); margin-top: 4px;">B: 48g · S: 72g · T: 16g</p>
-              </div>
-              <div class="zona-preview-card">
-                <strong>Svačina · 300&nbsp;kcal</strong>
-                <p>Cottage sýr 150g · borůvky 80g · vlašské ořechy 20g</p>
-                <p style="font-size: 0.75rem; color: var(--color-text-muted); margin-top: 4px;">B: 25g · S: 22g · T: 14g</p>
-              </div>
-              <div class="zona-preview-card">
-                <strong>Večeře · 550&nbsp;kcal</strong>
-                <p>Losos 150g · sladké brambory 200g · mix salát 100g · olivový olej 5g</p>
-                <p style="font-size: 0.75rem; color: var(--color-text-muted); margin-top: 4px;">B: 38g · S: 48g · T: 22g</p>
-              </div>
-              <div class="zona-preview-card">
-                <strong>Před spaním · 200&nbsp;kcal</strong>
-                <p>Kaseinový protein 35g · mléko 200ml</p>
-                <p style="font-size: 0.75rem; color: var(--color-text-muted); margin-top: 4px;">B: 30g · S: 8g · T: 4g</p>
-              </div>
-            </div>
-
-            <!-- TAB: Můj progres -->
-            <div class="zona-tab" id="zona-tab-progres">
-              <h3>Tvůj progres</h3>
-              <div class="zona-preview-card">
-                <strong>Váha</strong>
-                <div class="zona-progress-bar">
-                  <div class="zona-progress-track">
-                    <div class="zona-progress-fill" style="width: 65%"></div>
-                  </div>
-                  <p>Start: 92 kg → Teď: 84 kg → Cíl: 80 kg</p>
-                </div>
-              </div>
-              <div class="zona-preview-card">
-                <strong>Bench press: osobní rekord</strong>
-                <div class="zona-progress-bar">
-                  <div class="zona-progress-track">
-                    <div class="zona-progress-fill" style="width: 80%"></div>
-                  </div>
-                  <p>Start: 60 kg → Teď: 85 kg → Cíl: 100 kg</p>
-                </div>
-              </div>
-              <div class="zona-preview-card">
-                <strong>Obvod pasu</strong>
-                <div class="zona-progress-bar">
-                  <div class="zona-progress-track">
-                    <div class="zona-progress-fill" style="width: 75%"></div>
-                  </div>
-                  <p>Start: 98 cm → Teď: 88 cm → Cíl: 85 cm</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- TAB: Zprávy -->
-            <div class="zona-tab" id="zona-tab-zpravy">
-              <h3>Zprávy s&nbsp;trenérem</h3>
-              <div class="zona-chat">
-                <div class="zona-chat-msg zona-chat-trainer">
-                  <strong>Adam</strong>
-                  <p>Čau! Jak šel dnešní trénink? Dával sis víc pozor na techniku u dřepů?</p>
-                  <span class="zona-chat-time">dnes 14:30</span>
-                </div>
-                <div class="zona-chat-msg zona-chat-client">
-                  <strong>Ty</strong>
-                  <p>Jo, šlo to líp! Cítím ten rozdíl, když jdu víc do hloubky. Posílám video</p>
-                  <span class="zona-chat-time">dnes 16:45</span>
-                </div>
-                <div class="zona-chat-msg zona-chat-trainer">
-                  <strong>Adam</strong>
-                  <p>Parádní pokrok! Příští týden přidáme 5 kg. Jídelníček drž, funguje to</p>
-                  <span class="zona-chat-time">dnes 17:02</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- TAB: Videa ke cvikům -->
-            <div class="zona-tab" id="zona-tab-videa">
-              <h3>Ukázková videa ke&nbsp;cvikům</h3>
-              <div class="zona-video-grid">
-                <div class="zona-video-card">
-                  <div class="zona-video-thumb"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
-                  <strong>Bench press</strong>
-                  <p>Správná technika a&nbsp;dýchání</p>
-                </div>
-                <div class="zona-video-card">
-                  <div class="zona-video-thumb"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
-                  <strong>Dřepy</strong>
-                  <p>Hloubka, pozice kolen, záda</p>
-                </div>
-                <div class="zona-video-card">
-                  <div class="zona-video-thumb"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
-                  <strong>Mrtvý tah</strong>
-                  <p>Sumo vs. klasický, chyby</p>
-                </div>
-                <div class="zona-video-card">
-                  <div class="zona-video-thumb"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
-                  <strong>Shyby</strong>
-                  <p>Nadhmat, podhmat, asistence</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- TAB: Týdenní check-in -->
-            <div class="zona-tab" id="zona-tab-checkin">
-              <h3>Týdenní check-in</h3>
-              <p style="font-size: 0.8rem; color: var(--color-text-muted); margin-bottom: 16px;">Vyplň každou neděli. Pomůže mi to upravit tvůj plán na&nbsp;další týden.</p>
-
-              <div id="checkin-preview-form">
-                <div class="zona-preview-card">
-                  <strong>Jak šel trénink tento týden?</strong>
-                  <div class="zona-checkin-stars" id="preview-stars">
-                    <span class="zona-star active" data-star="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
-                    <span class="zona-star active" data-star="2"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
-                    <span class="zona-star active" data-star="3"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
-                    <span class="zona-star active" data-star="4"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
-                    <span class="zona-star" data-star="5"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
-                  </div>
-                </div>
-
-                <div class="zona-preview-card">
-                  <strong>Dodržování jídelníčku</strong>
-                  <div class="zona-checkin-slider">
-                    <input type="range" min="0" max="100" step="5" value="80" id="preview-diet-range" style="width: 100%; accent-color: var(--color-accent); cursor: pointer;">
-                    <span class="zona-slider-value" id="preview-diet-value">80 %</span>
-                  </div>
-                </div>
-
-                <div class="zona-preview-card">
-                  <strong>Aktuální váha (kg)</strong>
-                  <input type="number" value="83.5" step="0.1" min="30" max="300" id="preview-weight" style="background: var(--color-bg-secondary, #f0f0f2); border: 1px solid var(--color-border); border-radius: 8px; padding: 8px 12px; font-size: 1.1rem; font-weight: 700; color: var(--color-accent); width: 120px; margin-top: 6px; font-family: inherit;">
-                </div>
-
-                <div class="zona-preview-card">
-                  <strong>Energie a&nbsp;nálada</strong>
-                  <div style="display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap;" id="preview-energy-pills">
-                    <span class="zona-energy-pill" data-energy="low" style="cursor:pointer;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="18" height="12" rx="2" ry="2"/><line x1="23" y1="13" x2="23" y2="11"/><line x1="5" y1="10" x2="5" y2="14"/></svg> Nízká</span>
-                    <span class="zona-energy-pill" data-energy="ok" style="cursor:pointer;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="18" height="12" rx="2" ry="2"/><line x1="23" y1="13" x2="23" y2="11"/><line x1="5" y1="10" x2="5" y2="14"/><line x1="9" y1="10" x2="9" y2="14"/></svg> OK</span>
-                    <span class="zona-energy-pill active" data-energy="good" style="cursor:pointer;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="18" height="12" rx="2" ry="2"/><line x1="23" y1="13" x2="23" y2="11"/><line x1="5" y1="10" x2="5" y2="14"/><line x1="9" y1="10" x2="9" y2="14"/><line x1="13" y1="10" x2="13" y2="14"/></svg> Dobrá</span>
-                    <span class="zona-energy-pill" data-energy="great" style="cursor:pointer;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Skvělá</span>
-                  </div>
-                </div>
-
-                <div class="zona-preview-card">
-                  <strong>Poznámky pro Adama</strong>
-                  <textarea style="width: 100%; background: var(--color-bg-secondary, #f0f0f2); border: 1px solid var(--color-border); border-radius: 8px; padding: 8px 12px; font-size: 0.85rem; color: var(--color-text, #333); resize: vertical; min-height: 60px; font-family: inherit; margin-top: 6px;" placeholder="Jak se cítíš? Co šlo dobře, co ne?">Bolí mě levé koleno při dřepech, jinak super týden. V pátek jsem přidal 5 kg na bench!</textarea>
-                </div>
-
-                <div style="text-align: center; margin-top: 16px;">
-                  <button type="button" id="preview-checkin-submit" style="display: inline-block; background: var(--color-accent); color: #0a0b10; padding: 12px 36px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; border: none; cursor: pointer; transition: all 0.2s ease; font-family: inherit;">Odeslat check-in <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-left: 4px;"><polyline points="20 6 9 17 4 12"/></svg></button>
-                </div>
-              </div>
-
-              <div id="checkin-preview-success" style="display: none; text-align: center; padding: 2rem 1rem;">
-                <div style="margin-bottom: 12px; color: var(--color-accent);"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
-                <h4 style="font-size: 1.2rem; margin-bottom: 8px;">Check-in odeslán!</h4>
-                <p style="color: var(--color-text-muted); font-size: 0.9rem;">Tvůj check-in si přečtu a&nbsp;upravím tvůj plán na&nbsp;příští týden.</p>
-                <button type="button" id="preview-checkin-reset" style="margin-top: 16px; background: none; border: 1px solid var(--color-border); color: var(--color-text-muted); padding: 8px 20px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-family: inherit;">Vyplnit znovu</button>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-
-      <div class="benefits-grid benefits-grid-3 fade-in-stagger" style="margin-top: var(--space-3xl);">
-        <div class="benefit-card">
-          <div class="benefit-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-          <h3 class="benefit-title">Soukromý přístup</h3>
-          <p class="benefit-desc">Přihlášení kódem z&nbsp;e-mailu, žádné heslo. Tvůj prostor jen pro tebe.</p>
-        </div>
-        <div class="benefit-card">
-          <div class="benefit-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
-          <h3 class="benefit-title">Funguje na&nbsp;mobilu</h3>
-          <p class="benefit-desc">Otevřeš si plán v&nbsp;posilovně přímo v&nbsp;telefonu.</p>
-        </div>
-        <div class="benefit-card">
-          <div class="benefit-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></div>
-          <h3 class="benefit-title">Vždy aktuální</h3>
-          <p class="benefit-desc">Plány aktualizuji každý týden podle tvého progresu.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ====== FAQ ====== -->
-  <section class="services no-diagonal" id="faq">
-    <div class="container">
-      <div class="section-header fade-in">
-        <h2 class="section-title">FAQ</h2>
-        <p class="section-subtitle">Máš otázku? Tady najdeš odpovědi na&nbsp;ty nejčastější.</p>
-      </div>
-
-      <div class="services-accordion fade-in">
-
-        <div class="service-accordion-item">
-          <div class="service-accordion-header" role="button" tabindex="0" aria-expanded="false">
-            <div class="service-accordion-info">
-              <h3 class="service-accordion-name">Jak probíhá online spolupráce?</h3>
-            </div>
-            <span class="service-accordion-toggle">+</span>
-          </div>
-          <div class="service-accordion-body">
-            <div class="service-accordion-body-inner">
-              <p class="service-accordion-desc">
-                Po&nbsp;úvodní konzultaci ti sestavím individuální tréninkový a&nbsp;stravovací plán. Každý týden dostaneš aktualizovaný plán přizpůsobený tvému progresu, ke&nbsp;každému cviku ukázkové video se&nbsp;správnou technikou a&nbsp;suplementační doporučení. Pravidelně probereme pokroky a&nbsp;upravím, cokoliv bude potřeba. Komunikujeme přes zprávy nebo online hovor, jak ti to vyhovuje.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="service-accordion-item">
-          <div class="service-accordion-header" role="button" tabindex="0" aria-expanded="false">
-            <div class="service-accordion-info">
-              <h3 class="service-accordion-name">Co potřebuji k&nbsp;tréninku?</h3>
-            </div>
-            <span class="service-accordion-toggle">+</span>
-          </div>
-          <div class="service-accordion-body">
-            <div class="service-accordion-body-inner">
-              <p class="service-accordion-desc">
-                Záleží na&nbsp;tvých možnostech. Pokud chodíš do&nbsp;posilovny, využijeme to naplno. Pokud trénuješ doma, přizpůsobím plán tomu, co máš, i&nbsp;kdyby to byly jen vlastní váha a&nbsp;karimatka. Čím víc vybavení, tím víc možností, ale zvládneme to i&nbsp;s&nbsp;minimem.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="service-accordion-item">
-          <div class="service-accordion-header" role="button" tabindex="0" aria-expanded="false">
-            <div class="service-accordion-info">
-              <h3 class="service-accordion-name">Jak často se budeme bavit?</h3>
-            </div>
-            <span class="service-accordion-toggle">+</span>
-          </div>
-          <div class="service-accordion-body">
-            <div class="service-accordion-body-inner">
-              <p class="service-accordion-desc">
-                Minimálně jednou týdně: kontrola pokroků, úprava plánu, řešení otázek. Ale přes zprávy jsem k&nbsp;dispozici prakticky denně. Pokud potřebuješ poradit, stačí napsat.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="service-accordion-item">
-          <div class="service-accordion-header" role="button" tabindex="0" aria-expanded="false">
-            <div class="service-accordion-info">
-              <h3 class="service-accordion-name">Můžu přejít na&nbsp;osobní tréninky?</h3>
-            </div>
-            <span class="service-accordion-toggle">+</span>
-          </div>
-          <div class="service-accordion-body">
-            <div class="service-accordion-body-inner">
-              <p class="service-accordion-desc">
-                Jasně! Pokud jsi z&nbsp;Pelhřimova nebo okolí, můžeš kdykoliv přejít na&nbsp;osobní tréninky v&nbsp;Hypertrophy Gym, kombinovat online a&nbsp;osobní, nebo se prostě stavit na&nbsp;konzultaci. Žádný problém.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="service-accordion-item">
-          <div class="service-accordion-header" role="button" tabindex="0" aria-expanded="false">
-            <div class="service-accordion-info">
-              <h3 class="service-accordion-name">Co když mi plán nevyhovuje?</h3>
-            </div>
-            <span class="service-accordion-toggle">+</span>
-          </div>
-          <div class="service-accordion-body">
-            <div class="service-accordion-body-inner">
-              <p class="service-accordion-desc">
-                Plán průběžně upravuji podle tvé zpětné vazby. Pokud ti něco nesedí (jiný cvik, jiné jídlo, jiný rozvrh), stačí říct a&nbsp;změníme to. Spolupráce je bez závazku, platíš měsíc od&nbsp;měsíce.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="service-accordion-item">
-          <div class="service-accordion-header" role="button" tabindex="0" aria-expanded="false">
-            <div class="service-accordion-info">
-              <h3 class="service-accordion-name">Jak rychle uvidím výsledky?</h3>
-            </div>
-            <span class="service-accordion-toggle">+</span>
-          </div>
-          <div class="service-accordion-body">
-            <div class="service-accordion-body-inner">
-              <p class="service-accordion-desc">
-                První změny cítíš už po&nbsp;2–3 týdnech: víc energie, lepší spánek, pohyb ti začne dělat radost. Viditelné fyzické výsledky obvykle po&nbsp;4–8 týdnech, záleží na&nbsp;výchozím stavu a&nbsp;dodržování plánu. Nebudu ti slibovat zázraky, ale s&nbsp;konzistencí to prostě funguje.
-              </p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ====== CTA + FORMULÁŘ ====== -->
-  <section class="contact" id="cta">
-    <div class="container">
-      <div class="contact-info fade-in-left">
-        <h2 class="section-title">Krátký dotazník</h2>
-        <p class="section-subtitle">Zabere minutu. Ozvu se ti do&nbsp;24&nbsp;hodin a&nbsp;domluvíme vstupní konzultaci. Je zdarma a&nbsp;nezávazná.</p>
-
-        <div class="contact-details">
-          <div class="contact-detail">
-            <span class="contact-detail-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
-            <div class="contact-detail-text">
-              <span class="contact-detail-label">Telefon</span>
-              <span class="contact-detail-value"><a href="tel:+420731613480">731&nbsp;613&nbsp;480</a></span>
-            </div>
-          </div>
-
-          <div class="contact-detail">
-            <span class="contact-detail-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
-            <div class="contact-detail-text">
-              <span class="contact-detail-label">E-mail</span>
-              <span class="contact-detail-value"><a href="mailto:jirsafitness@gmail.com">jirsafitness@gmail.com</a></span>
-            </div>
-          </div>
-        </div>
-
-        <div class="contact-social-links">
-          <a href="https://www.instagram.com/adam.jirsa.fit/" target="_blank" rel="noopener noreferrer" class="contact-ig-link">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-            <span>Instagram</span>
-            <span class="contact-ig-handle">@adam.jirsa.fit</span>
-          </a>
-          <a href="https://www.facebook.com/Adam.Jirsa.Fitness" target="_blank" rel="noopener noreferrer" class="contact-fb-link">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            <span>Facebook</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="contact-form-wrapper fade-in-right">
-        <form class="contact-form" name="kontakt-online" method="POST" novalidate>
-          <div class="form-row">
+          <fieldset class="f-otazka" data-krok="kontakt">
+            <legend>Kam se ti mám ozvat?</legend>
+            <p class="f-otazka-pozn">Do&nbsp;24&nbsp;hodin se ozvu a&nbsp;domluvíme konzultaci zdarma.</p>
             <div class="form-group">
               <label for="name">Jméno</label>
-              <input type="text" id="name" name="name" placeholder="Tvoje jméno" required>
+              <input type="text" id="name" name="name" autocomplete="name" required>
             </div>
             <div class="form-group">
               <label for="phone">Telefon</label>
-              <input type="tel" id="phone" name="phone" placeholder="+420…" required>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" required>
             </div>
-          </div>
-
-          <div class="form-group">
-            <label for="email">E-mail</label>
-            <input type="email" id="email" name="email" placeholder="tvuj@email.cz" required>
-          </div>
-
-          <div class="form-group">
-            <label for="goal">Jaký je tvůj cíl?</label>
-            <select id="goal" name="goal">
-              <option value="">Vyber cíl…</option>
-              <option value="hubnout">Hubnout</option>
-              <option value="nabrat-svaly">Nabrat svaly</option>
-              <option value="zlepsit-kondici">Zlepšit kondici</option>
-              <option value="zdravejsi-styl">Zdravější životní styl</option>
-              <option value="jiny-cil">Jiné</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="zkusenosti">Jaké máš zkušenosti s&nbsp;tréninkem?</label>
-            <select id="zkusenosti" name="zkusenosti">
-              <option value="">Vyber…</option>
-              <option value="od-nuly">Začínám od nuly</option>
-              <option value="obcas">Trénuju občas</option>
-              <option value="pravidelne">Trénuju pravidelně</option>
-            </select>
-          </div>
-
-          <fieldset class="form-group form-volby">
-            <legend>Kdy můžeš trénovat?</legend>
-            <div class="volby">
-              <label class="volba"><input type="checkbox" name="kdy" value="Ráno"><span>Ráno</span></label>
-              <label class="volba"><input type="checkbox" name="kdy" value="Přes den"><span>Přes den</span></label>
-              <label class="volba"><input type="checkbox" name="kdy" value="Večer"><span>Večer</span></label>
-              <label class="volba"><input type="checkbox" name="kdy" value="O víkendu"><span>O víkendu</span></label>
+            <div class="form-group">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required>
             </div>
+            <input type="text" name="web" class="form-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button type="submit" class="btn btn-primary btn-lg">Odeslat</button>
+            <p class="form-note">Údaje použiju jen k&nbsp;tomu, abych se ti ozval. <a href="#ochrana-udaju">Ochrana údajů</a></p>
           </fieldset>
-
-          <div class="form-group">
-            <label for="message">Zpráva <span class="form-optional">(nepovinné)</span></label>
-            <textarea id="message" name="message" placeholder="Cokoli dalšího, co bych měl vědět…" rows="3"></textarea>
-          </div>
-
-          <input type="text" name="web" class="form-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button type="submit" class="btn btn-primary btn-lg">Odeslat dotazník</button>
-          <p class="form-note">Odpovím do 24 hodin.</p>
-          <p class="form-urgency"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 4px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Momentálně nabírám omezený počet online klientů</p>
         </form>
 
         <!-- poděkování po odeslání dotazníku (video Adama + potvrzení e-mailem) -->
@@ -933,7 +515,7 @@
       </div>
     </div>
   </section>
-
+  </main>
 
   <!-- ====== FOOTER ====== -->
   <footer class="footer">
@@ -966,11 +548,6 @@
     </div>
   </footer>
 
-
-  <!-- ====== SCROLL TO TOP ====== -->
-  <button class="scroll-top" aria-label="Nahoru">↑</button>
-
-
   <!-- ====== OCHRANA OSOBNÍCH ÚDAJŮ (modal) ====== -->
   <div class="privacy-modal" id="ochrana-udaju-modal" hidden>
     <div class="privacy-modal-backdrop"></div>
@@ -982,7 +559,7 @@
         <p>Adam Jirsa, IČO:&nbsp;07816448<br>Pelhřimov<br>E-mail: jirsafitness@gmail.com<br>Tel: +420 731 613 480</p>
 
         <h3>2. Jaké údaje zpracováváme</h3>
-        <p>Prostřednictvím kontaktního formuláře zpracováváme: jméno, e-mail, telefon a&nbsp;text zprávy. Tyto údaje slouží výhradně pro odpověď na vaši poptávku a&nbsp;domluvení spolupráce.</p>
+        <p>Prostřednictvím kontaktního formuláře zpracováváme: jméno, e-mail, telefon a&nbsp;odpovědi v&nbsp;dotazníku (váš cíl a&nbsp;zkušenosti). Tyto údaje slouží výhradně pro odpověď na vaši poptávku a&nbsp;domluvení spolupráce.</p>
 
         <h3>3. Právní základ</h3>
         <p>Zpracování probíhá na základě vašeho souhlasu (odeslání formuláře) a&nbsp;oprávněného zájmu (odpověď na poptávku) dle čl.&nbsp;6 odst.&nbsp;1 písm.&nbsp;a) a&nbsp;f) GDPR.</p>
@@ -990,8 +567,8 @@
         <h3>4. Doba uchování</h3>
         <p>Osobní údaje uchováváme po dobu nezbytnou pro vyřízení poptávky, maximálně 1&nbsp;rok od posledního kontaktu, pokud nedojde k&nbsp;uzavření spolupráce.</p>
 
-        <h3>5. Cookies</h3>
-        <p>Web používá pouze technicky nezbytné cookies (zapamatování souhlasu s&nbsp;cookies). Nepoužíváme žádné analytické, marketingové ani&nbsp;cookies třetích stran.</p>
+        <h3>5. Cookies a&nbsp;měření návštěvnosti</h3>
+        <p>Tato stránka neukládá do&nbsp;vašeho zařízení žádné cookies. Počítáme jen návštěvy, odkud přišly, typ zařízení, zobrazené části stránky, kliknutí a&nbsp;dokončené kroky dotazníku. Nic z&nbsp;toho neříká, kdo jste.</p>
 
         <h3>6. Vaše práva</h3>
         <p>Máte právo na přístup k&nbsp;údajům, opravu, výmaz, omezení zpracování a&nbsp;přenositelnost. Pro uplatnění práv nás kontaktujte na výše uvedeném e-mailu. Máte také právo podat stížnost u&nbsp;Úřadu pro ochranu osobních údajů (uoou.cz).</p>
@@ -1002,134 +579,29 @@
     </div>
   </div>
 
+  <!-- ====== PLOVOUCÍ TLAČÍTKO V TELEFONU ====== -->
+  <a href="#cta" class="floating-cta hidden" data-odkud="plovouci">Chci začít</a>
 
-  <!-- ====== FLOATING MOBILE CTA ====== -->
-  <a href="#cta" class="floating-cta hidden">Chci začít</a>
-
-
-  <!-- ====== COOKIE BANNER (GDPR compliant) ====== -->
-  <div class="cookie-banner" id="cookie-banner" hidden>
-    <div class="container">
-      <div class="cookie-content">
-        <p class="cookie-title">Soukromí a cookies</p>
-        <p class="cookie-text">
-          Tento web používá pouze technicky nezbytné cookies pro zajištění základní funkčnosti (např.&nbsp;zapamatování vašeho rozhodnutí o&nbsp;cookies). Nepoužíváme žádné analytické ani&nbsp;reklamní cookies. Více informací najdete v&nbsp;<a href="#ochrana-udaju">zásadách ochrany osobních údajů</a>.
-        </p>
-      </div>
-      <div class="cookie-buttons">
-        <button class="btn btn-primary" id="cookie-accept">Rozumím</button>
-        <button class="btn btn-outline" id="cookie-reject">Odmítnout</button>
-      </div>
-    </div>
-  </div>
-
-
-  <!-- Scripts -->
   <script src="../js/main.js?v=24"></script>
   <script src="../js/vsl.js?v=1"></script>
-
-  <!-- Zona preview tabs -->
-  <script>
-  (function() {
-    'use strict';
-    var menuItems = document.querySelectorAll('.zona-preview-menu-item[data-tab]');
-    menuItems.forEach(function(item) {
-      item.style.cursor = 'pointer';
-      item.addEventListener('click', function() {
-        // Remove active from all menu items
-        menuItems.forEach(function(m) { m.classList.remove('active'); });
-        // Add active to clicked
-        item.classList.add('active');
-        // Hide all tabs
-        document.querySelectorAll('.zona-tab').forEach(function(tab) {
-          tab.classList.remove('active');
-        });
-        // Show target tab
-        var target = document.getElementById('zona-tab-' + item.getAttribute('data-tab'));
-        if (target) target.classList.add('active');
-      });
-    });
-  })();
-  </script>
-
-  <!-- Interactive check-in preview -->
-  <script>
-  (function() {
-    'use strict';
-
-    // Stars — click to rate
-    var stars = document.querySelectorAll('#preview-stars .zona-star');
-    stars.forEach(function(star) {
-      star.style.cursor = 'pointer';
-      star.addEventListener('click', function() {
-        var val = parseInt(star.getAttribute('data-star'));
-        stars.forEach(function(s) {
-          var sv = parseInt(s.getAttribute('data-star'));
-          if (sv <= val) { s.classList.add('active'); }
-          else { s.classList.remove('active'); }
-        });
-      });
-    });
-
-    // Diet range slider
-    var dietRange = document.getElementById('preview-diet-range');
-    var dietValue = document.getElementById('preview-diet-value');
-    if (dietRange && dietValue) {
-      dietRange.addEventListener('input', function() {
-        dietValue.textContent = dietRange.value + ' %';
-      });
-    }
-
-    // Energy pills
-    var pills = document.querySelectorAll('#preview-energy-pills .zona-energy-pill');
-    pills.forEach(function(pill) {
-      pill.addEventListener('click', function() {
-        pills.forEach(function(p) { p.classList.remove('active'); });
-        pill.classList.add('active');
-      });
-    });
-
-    // Submit — fake success
-    var submitBtn = document.getElementById('preview-checkin-submit');
-    var formEl = document.getElementById('checkin-preview-form');
-    var successEl = document.getElementById('checkin-preview-success');
-    var resetBtn = document.getElementById('preview-checkin-reset');
-
-    if (submitBtn && formEl && successEl) {
-      submitBtn.addEventListener('click', function() {
-        submitBtn.textContent = 'Odesílám…';
-        submitBtn.style.opacity = '0.7';
-        setTimeout(function() {
-          formEl.style.display = 'none';
-          successEl.style.display = 'block';
-        }, 800);
-      });
-    }
-
-    if (resetBtn && formEl && successEl) {
-      resetBtn.addEventListener('click', function() {
-        successEl.style.display = 'none';
-        formEl.style.display = 'block';
-        submitBtn.innerHTML = 'Odeslat check-in <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-left: 4px;"><polyline points="20 6 9 17 4 12"/></svg>';
-        submitBtn.style.opacity = '1';
-      });
-    }
-  })();
-  </script>
+  <script src="../js/funnel.js?v=1"></script>
 
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Service",
-    "name": "Online koučink 1:1 — Adam Jirsa",
-    "description": "Kompletní online koučink na míru. Týdenní tréninkový plán, ukázková videa, stravovací plán, suplementace a pravidelné kontroly.",
+    "name": "Online koučink s Adamem Jirsou",
+    "description": "Trénink a jídelníček na míru, videa ke cvikům, týdenní kontrola a zprávy v jedné aplikaci.",
+    "url": "https://adamjirsa.cz/online-koucink/",
     "provider": {
       "@type": "Person",
       "name": "Adam Jirsa",
+      "jobTitle": "Osobní trenér a výživový poradce",
       "telephone": "+420731613480",
       "email": "jirsafitness@gmail.com",
-      "taxID": "CZ07816448"
+      "taxID": "CZ07816448",
+      "sameAs": ["https://www.instagram.com/adam.jirsa.fit/", "https://www.facebook.com/Adam.Jirsa.Fitness"]
     },
     "areaServed": "CZ",
     "offers": {

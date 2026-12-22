@@ -17,7 +17,7 @@ html:not(.js) .page-funnel .fade-in { opacity: 1; transform: none; }
 
 /* ---------- sekce a nadpisy ---------- */
 .f-sekce { position: relative; padding: var(--f-odstup) 0; background: var(--color-bg-primary); }
-.f-sekce.f-tmava { background: var(--f-tma); color: #ffffff; }
+.f-sekce.f-tmava { isolation: isolate; background: var(--f-tma); color: #ffffff; }
 .f-sekce.f-seda { background: var(--color-bg-secondary); }
 .f-hlava { max-width: 46rem; margin: 0 auto clamp(2rem, 4vw, 3.25rem); text-align: center; }
 .f-sekce h2 { font-size: clamp(2rem, 4.2vw, 3rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; }
@@ -144,10 +144,21 @@ html:not(.js) .page-funnel .fade-in { opacity: 1; transform: none; }
 
 /* ---------- 5. kdo tě povede ---------- */
 .f-kdo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
-.f-kdo-foto { width: 100%; height: auto; border-radius: 24px; }
+/* Studiová fotka na černé stojí v sekci bez rámečku: screen posadí její černou na barvu sekce, okraje se rozplynou
+   a spodní hrana sedí na konci sekce. Fotka je širší než sloupec, Adam sám ho vyplní. */
+.f-kdo picture { display: contents; }
+.f-kdo source { display: none; }   /* jinak zabere sloupec mřížky */
+.f-kdo-foto {
+  --dole: #000;
+  justify-self: center; align-self: end; width: 131.5%; max-width: 42.75rem; height: auto; margin: -2rem 0 calc(var(--f-odstup) * -1); mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(90deg, transparent 1%, #000 14%, #000 86%, transparent 99%), linear-gradient(transparent, #000 7%, #000 88%, var(--dole));
+  mask-image: linear-gradient(90deg, transparent 1%, #000 14%, #000 86%, transparent 99%), linear-gradient(transparent, #000 7%, #000 88%, var(--dole));
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
 .f-kdo-text > p { margin-top: 1.1rem; font-size: 1.1rem; color: rgba(255, 255, 255, 0.8); }
 .f-kdo blockquote { margin-top: 1.5rem; font-size: clamp(1.3rem, 2vw, 1.6rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; text-wrap: balance; }
 .f-cesta { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 2.25rem; }
+@media (max-width: 1240px) { .f-cesta { grid-template-columns: repeat(2, minmax(0, 1fr)); } }   /* čtyři vedle sebe se do užšího sloupce nevejdou */
 .f-cesta li { padding-top: 0.85rem; border-top: 3px solid rgba(255, 255, 255, 0.18); font-size: 0.95rem; line-height: 1.4; color: rgba(255, 255, 255, 0.72); }
 .f-cesta li:last-child { border-top-color: var(--color-accent); }
 .f-cesta strong { display: block; margin-bottom: 0.15rem; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.03em; color: #ffffff; }
@@ -280,7 +291,8 @@ html.f-zamek { overflow: hidden; }
   .f-milos { grid-template-columns: 1fr; margin-inline: calc(var(--container-padding) * -1); padding: 1.5rem var(--container-padding) 2rem; border-radius: 0; }
   .f-dva, .f-proc .container, .f-kdo, .f-cena, .f-sedne, .f-zaver .container { grid-template-columns: 1fr; }
   .f-dva { gap: 2.5rem; }
-  .f-kdo-foto { aspect-ratio: 1 / 0.86; object-fit: cover; object-position: 50% 20%; }
+  .f-kdo { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .f-kdo-foto { --dole: transparent; width: min(131vw, 39.4rem); max-width: none; aspect-ratio: 1.07; object-fit: cover; object-position: 50% 0; margin: calc(var(--f-odstup) * -0.75) 0 -0.5rem; }
   .f-tyden { display: block; }
   /* telefon zůstane nahoře, dokud člověk prochází kroky pod ním */
   .f-telefon-obal { position: sticky; top: 0; z-index: 1; height: min(25.5rem, 54svh); margin: 0 -0.5rem 1rem; overflow: hidden; padding: 0.75rem 0 0; background: var(--color-bg-secondary); }

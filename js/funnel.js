@@ -219,11 +219,11 @@
         document.documentElement.classList.add('f-zamek');
         history.pushState({ dotaznik: 1 }, '');                       // tlačítko Zpět v telefonu zavře okno, ne stránku
         mer('click', 'otevreno-' + odkud);
-        if (!hotovo) krok(kam === undefined ? n : kam);
+        if (!hotovo && !form.hidden) krok(kam === undefined ? n : kam);
     }
     okno.addEventListener('close', function () {
         document.documentElement.classList.remove('f-zamek');
-        var dv = $('#dekuji-video'); if (dv && !dv.paused) dv.pause();
+        var dv = $('#dekuji-video'); if (dv && !dv.paused) { dv.pause(); $('.dekuji-zvuk').hidden = false; }
         if (history.state && history.state.dotaznik) history.back();
         if (odkudFokus && odkudFokus.focus) odkudFokus.focus({ preventScroll: true });
     });
@@ -255,6 +255,8 @@
         otevri(a.dataset.odkud || 'konec-videa');
     }, true);
 
+    form.addEventListener('lead-odesilam', function () { zpet.hidden = true; });
+    form.addEventListener('lead-chyba', function () { zpet.hidden = n === 0; });
     form.addEventListener('lead-odeslan', function () {
         hotovo = true;
         zpet.hidden = true;

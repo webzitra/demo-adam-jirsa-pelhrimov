@@ -70,17 +70,16 @@
         });
     });
 
-    // ---------- „Proč ti to zatím nevydrželo“: řádky se rozsvěcí podle toho, jak člověk čte ----------
-    var karta = $('.f-pohlidat'), radky = $$('.f-radky span');
-    if (karta && !klidne) karta.classList.add('ceka');
-    radky.forEach(function (r) {
-        if (klidne) return r.classList.add('sviti');
-        azUvidi(r, '0px 0px -30% 0px', function () {
-            r.classList.add('sviti');
-            if (r.classList.contains('f-zlom') && karta) setTimeout(function () { karta.classList.remove('ceka'); }, 350);
+    // ---------- recenze v telefonu: celé znění na ťuknutí ----------
+    $$('.f-rec-vic').forEach(function (b) {
+        b.addEventListener('click', function () {
+            var r = b.closest('.f-rec'), cela = $('blockquote', r);
+            r.classList.add('cela');
+            b.setAttribute('aria-expanded', 'true');
+            cela.tabIndex = -1; cela.focus({ preventScroll: true });      // čtečka pokračuje v celém znění
+            mer('click', 'recenze-cela');
         });
     });
-    if (karta) azUvidi(karta, 0.6, function () { setTimeout(function () { karta.classList.remove('ceka'); }, 900); });   // pojistka
 
     // ---------- měsíc: dny se vybarví jeden po druhém ----------
     $$('[data-mesice]').forEach(function (m) {

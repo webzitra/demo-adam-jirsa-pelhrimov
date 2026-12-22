@@ -8,7 +8,11 @@
   "redirects": [
     { "source": "/zona", "destination": "/zona/", "permanent": true },
     { "source": "/admin", "destination": "/admin/", "permanent": true },
-    { "source": "/online-koucink", "destination": "/online-koucink/", "permanent": true }
+    { "source": "/online-koucink", "destination": "/online-koucink/", "permanent": true },
+    { "source": "/online-koucink/dekuji", "destination": "/online-koucink/dekuji/", "permanent": true },
+    { "source": "/online-koucink/podminky", "destination": "/online-koucink/podminky/", "permanent": true },
+    { "source": "/odstoupeni-od-smlouvy", "destination": "/odstoupeni-od-smlouvy/", "permanent": true },
+    { "source": "/predplatne", "destination": "/api/platba?sprava=1", "permanent": false }
   ],
   "rewrites": [
     { "source": "/zona/:path*", "destination": "/zona/index.html" },

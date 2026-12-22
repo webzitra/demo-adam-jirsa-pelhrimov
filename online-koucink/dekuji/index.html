@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zaplaceno | Online koučink s Adamem Jirsou</title>
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#111111">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="/img/icon-96.png">
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/style.css?v=23">
+  <link rel="stylesheet" href="/css/funnel.css?v=3">
+</head>
+<body class="page-online page-funnel">
+
+  <header class="f-pruh">
+    <div class="container"><a href="/online-koucink/"><img src="/img/web/logo-bila.webp" alt="Adam Jirsa Fitness Trenér" width="86" height="44"></a></div>
+  </header>
+
+  <main>
+  <section class="f-sekce f-tmava f-hotovo" id="hotovo" data-stav="overuju">
+    <div class="container">
+      <div class="f-hotovo-hlava" aria-live="polite">
+        <div data-pro="overuju"><h1>Ověřuju platbu</h1><div class="f-bezici" aria-hidden="true"></div></div>
+        <div data-pro="zaplaceno"><h1>Zaplaceno, jdeme na to</h1><p>Do&nbsp;24&nbsp;hodin se ti ozvu. Potvrzení ti jde <span data-email>na e-mail</span>.</p></div>
+        <div data-pro="ceka"><h1>Objednávku mám</h1><p>Platba se ještě zpracovává. Jakmile dorazí, přijde ti potvrzení na e-mail a&nbsp;do&nbsp;24&nbsp;hodin se ti ozvu.</p></div>
+      </div>
+
+      <div class="vsl-player" id="vsl">
+        <video id="vsl-video" playsinline preload="metadata" poster="/img/web/dekuji-prvni.webp">
+          <source src="/video/dekuji-720.mp4?v=19" type="video/mp4" media="(max-width: 768px)">
+          <source src="/video/dekuji-1080.mp4?v=19" type="video/mp4">
+        </video>
+        <button class="vsl-zvuk" type="button">
+          <span class="vsl-zvuk-ikona"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg></span>
+          <span class="vsl-zvuk-text">Pustit vzkaz od Adama</span>
+        </button>
+        <button class="vsl-ztlumit" type="button" aria-label="Ztlumit / zapnout zvuk" hidden></button>
+        <div class="vsl-pruh" aria-hidden="true"><span></span></div>
+        <div class="vsl-konec" hidden><button type="button" class="vsl-znovu">Pustit znovu</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="f-sekce f-dal" id="co-bude-dal">
+    <div class="container">
+      <h2>Co bude dál</h2>
+      <ol>
+        <li><strong>Do&nbsp;24&nbsp;hodin se ti ozvu</strong>Doptám se, kde začínáš, kolik máš času a&nbsp;jestli tě něco zdravotně omezuje.</li>
+        <li><strong>Dostaneš přístup do aplikace</strong>Najdeš v&nbsp;ní první tréninkový plán a&nbsp;jídelníček.</li>
+        <li><strong>Po týdnu první kontrola</strong>Projdeme, jak to šlo, a&nbsp;plán upravím.</li>
+      </ol>
+      <p class="f-drobne">Kdyby cokoliv, volej <a href="tel:+420731613480">731&nbsp;613&nbsp;480</a>. Kartu změníš nebo koučink zrušíš <a href="/predplatne">tady</a>.</p>
+    </div>
+  </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="/" class="footer-logo"><img src="/img/web/logo-bila.webp" alt="Adam Jirsa Fitness Trenér" style="height: 40px; width: auto;"></a>
+        <div class="footer-links">
+          <a href="/">Hlavní stránka</a>
+          <a href="/online-koucink/">Online koučink</a>
+          <a href="/zona/">Klientská zóna</a>
+        </div>
+        <div class="footer-contact">
+          <a href="tel:+420731613480">731&nbsp;613&nbsp;480</a>
+          <a href="mailto:jirsafitness@gmail.com">jirsafitness@gmail.com</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2026 Adam Jirsa, IČO:&nbsp;07816448 · Osobní trenér, Pelhřimov</p>
+        <div class="footer-legal">
+          <a href="/online-koucink/podminky/">Obchodní podmínky</a>
+          <a href="/odstoupeni-od-smlouvy/">Odstoupit od&nbsp;smlouvy</a>
+          <a href="/online-koucink/#ochrana-udaju">Ochrana osobních údajů</a>
+          <a href="https://webzitra.cz" target="_blank" rel="noopener">Web: WebZítra</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/vsl.js?v=3"></script>
+  <script src="/js/funnel.js?v=3"></script>
+  <script src="/js/dekuji.js?v=1"></script>
+</body>
+</html>

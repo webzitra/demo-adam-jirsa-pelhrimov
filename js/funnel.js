@@ -1,5 +1,5 @@
 // Funnel online koučinku (prosinec 2026): dotazník po jedné otázce v okně, křivka váhy, telefon s týdnem
-// a měření bez cookies. Formulář dál odesílá main.js, poděkování s videem má na starosti vsl.js.
+// a měření bez cookies. Formulář odesílá main.js, co je po něm (souhrn a platba), má na starosti objednavka.js.
 (function () {
     var $ = function (s, k) { return (k || document).querySelector(s); };
     var $$ = function (s, k) { return Array.prototype.slice.call((k || document).querySelectorAll(s)); };
@@ -150,7 +150,8 @@
     document.body.appendChild(okno);
     $('.f-okno-obsah', okno).appendChild(obsah);
 
-    var otazky = $$('.f-otazka', form), zpet = $('.f-zpet', okno), postup = $('.f-postup', okno), n = 0, hotovo = false;
+    var otazky = $$('.f-otazka', form), zpet = $('.f-zpet', okno), postup = $('.f-postup', okno), n = 0;
+    var objednavka = $('#objednavka');                               // po odeslání je v okně místo dotazníku
     otazky.forEach(function () { postup.appendChild(document.createElement('i')); });
 
     // po výběru cíle ukážeme člověka se stejným cílem
@@ -217,19 +218,25 @@
         if (v && !v.paused) v.pause();
         okno.showModal();
         document.documentElement.classList.add('f-zamek');
-        history.pushState({ dotaznik: 1 }, '');                       // tlačítko Zpět v telefonu zavře okno, ne stránku
+        if (!(history.state && history.state.dotaznik)) history.pushState({ dotaznik: 1 }, '');      // tlačítko Zpět v telefonu zavře okno, ne stránku
         mer('click', 'otevreno-' + odkud);
-        if (!hotovo && !form.hidden) krok(kam === undefined ? n : kam);
+        if (!form.hidden) return krok(kam === undefined ? n : kam);
+        var nadpis = $$('.f-titulek', okno).filter(function (h) { return h.offsetParent; })[0];
+        if (nadpis) { nadpis.tabIndex = -1; nadpis.focus({ preventScroll: true }); }
     }
     okno.addEventListener('close', function () {
         document.documentElement.classList.remove('f-zamek');
-        var dv = $('#dekuji-video'); if (dv && !dv.paused) { dv.pause(); $('.dekuji-zvuk').hidden = false; }
         if (history.state && history.state.dotaznik) history.back();
         if (odkudFokus && odkudFokus.focus) odkudFokus.focus({ preventScroll: true });
     });
     window.addEventListener('popstate', function () { if (okno.open) okno.close(); });
     $('.f-zavrit', okno).addEventListener('click', function () { okno.close(); });
-    zpet.addEventListener('click', function () { krok(n - 1); });
+    zpet.addEventListener('click', function () {
+        if (!form.hidden) return krok(n - 1);
+        form.dispatchEvent(new CustomEvent('zpet-na-dotaznik'));      // ze souhrnu zpátky ke kontaktu, vyplněné zůstane
+        $$('select', form).forEach(function (s) { if (s.value) vyber(s, s.value); });
+        krok(otazky.length - 1);
+    });
     okno.addEventListener('mousedown', function (e) { if (e.target === okno) okno.close(); });      // klik vedle okna
 
     // ochrana údajů se musí otevřít nad oknem, Esc pak zavře jen ji
@@ -255,14 +262,20 @@
         otevri(a.dataset.odkud || 'konec-videa');
     }, true);
 
+    function vsechnyKroky() { $$('i', postup).forEach(function (c) { c.classList.add('je'); }); }
     form.addEventListener('lead-odesilam', function () { zpet.hidden = true; });
     form.addEventListener('lead-chyba', function () { zpet.hidden = n === 0; });
-    form.addEventListener('lead-odeslan', function () {
-        hotovo = true;
-        zpet.hidden = true;
-        $$('i', postup).forEach(function (c) { c.classList.add('je'); });
-        mer('click', 'dotaznik-odeslan');
-    });
+    form.addEventListener('lead-odeslan', function () { zpet.hidden = true; vsechnyKroky(); mer('click', 'dotaznik-odeslan'); });
+    form.addEventListener('objednavka', function () { zpet.hidden = false; mer('click', 'objednavka'); });
+    form.addEventListener('platba', function (e) { mer('click', 'platba-' + e.detail); });
 
+    // vyplněný dotazník bez platby: okno čeká na souhrnu, po návratu ze Stripe se samo otevře
+    if (objednavka && !objednavka.hidden) {
+        zpet.hidden = false;
+        vsechnyKroky();
+        var zPlatby = /[?&]platba=zpet\b/.test(location.search);
+        if (zPlatby) history.replaceState(null, '', location.pathname);
+        if (zPlatby || (history.state && history.state.dotaznik)) otevri('zpet-z-platby');
+    }
     if (location.hash === '#dotaznik') otevri('primy-odkaz');
 })();

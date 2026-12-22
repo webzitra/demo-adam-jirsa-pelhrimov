@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Odstoupit od smlouvy | Adam Jirsa</title>
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#111111">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="/img/icon-96.png">
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/style.css?v=23">
+  <link rel="stylesheet" href="/css/funnel.css?v=3">
+</head>
+<body class="page-online page-funnel">
+
+  <header class="f-pruh">
+    <div class="container"><a href="/online-koucink/"><img src="/img/web/logo-bila.webp" alt="Adam Jirsa Fitness Trenér" width="86" height="44"></a></div>
+  </header>
+
+  <main class="f-clanek">
+    <h1>Odstoupit od smlouvy</h1>
+    <p class="f-clanek-uvod">Do&nbsp;14&nbsp;dnů od objednání můžeš od smlouvy na online koučink odstoupit bez udání důvodu a&nbsp;vrátím ti celou částku. Chceš jen zastavit další platby? <a href="/predplatne">Zruš předplatné</a>, odstupovat nemusíš.</p>
+
+    <form class="contact-form f-form f-odstoupeni" method="post" action="/api/odstoupeni" novalidate>
+      <div class="form-group">
+        <label for="jmeno">Jméno a&nbsp;příjmení</label>
+        <input type="text" id="jmeno" name="jmeno" autocomplete="name" required>
+      </div>
+      <div class="form-group">
+        <label for="smlouva">Číslo objednávky</label>
+        <input type="text" id="smlouva" name="smlouva" aria-describedby="smlouva-pozn" required>
+        <p class="f-pole-pozn" id="smlouva-pozn">Najdeš ho v&nbsp;potvrzovacím e-mailu, začíná na&nbsp;AJ. Když ho nemáš, napiš „online koučink“ a&nbsp;den objednání.</p>
+      </div>
+      <div class="form-group">
+        <label for="email">E-mail pro potvrzení</label>
+        <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required>
+      </div>
+      <input type="text" name="kontrola_pole" class="form-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="f-chyba" role="alert" hidden></p>
+      <button type="submit" class="btn btn-primary btn-lg">Potvrdit odstoupení od smlouvy</button>
+    </form>
+
+    <section class="f-prijato" tabindex="-1" hidden>
+      <h2>Odstoupení jsem přijal</h2>
+      <pre></pre>
+      <p data-potvrzeno>Potvrzení s&nbsp;tímhle obsahem ti jde na e-mail. Peníze ti vrátím nejpozději do&nbsp;14&nbsp;dnů stejným způsobem, jakým přišly.</p>
+      <p data-nepotvrzeno hidden>Potvrzení ti pošlu na e-mail ručně, zatím si tuhle stránku ulož. Peníze ti vrátím nejpozději do&nbsp;14&nbsp;dnů stejným způsobem, jakým přišly.</p>
+    </section>
+
+    <h2>Bez formuláře</h2>
+    <p>Stačí mi do&nbsp;14&nbsp;dnů od objednání napsat na <a href="mailto:jirsafitness@gmail.com">jirsafitness@gmail.com</a> nebo poslat dopis na adresu Adam Jirsa, Nová Cerekev 182, 394&nbsp;15 Nová Cerekev. Můžeš použít tenhle vzor, ale nemusíš.</p>
+    <h3>Vzorový formulář pro odstoupení od smlouvy</h3>
+    <ul>
+      <li>Adresát: Adam Jirsa, Nová Cerekev 182, 394&nbsp;15 Nová Cerekev, jirsafitness@gmail.com</li>
+      <li>Oznamuji, že tímto odstupuji od smlouvy o&nbsp;poskytnutí těchto služeb: online koučink</li>
+      <li>Datum objednání:</li>
+      <li>Jméno a&nbsp;příjmení spotřebitele:</li>
+      <li>Adresa spotřebitele:</li>
+      <li>Datum:</li>
+      <li>Podpis spotřebitele (pouze pokud je tento formulář zasílán na listině):</li>
+    </ul>
+    <p>Celé <a href="/online-koucink/podminky/">obchodní podmínky</a>.</p>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="/" class="footer-logo"><img src="/img/web/logo-bila.webp" alt="Adam Jirsa Fitness Trenér" style="height: 40px; width: auto;"></a>
+        <div class="footer-links">
+          <a href="/">Hlavní stránka</a>
+          <a href="/online-koucink/">Online koučink</a>
+          <a href="/zona/">Klientská zóna</a>
+        </div>
+        <div class="footer-contact">
+          <a href="tel:+420731613480">731&nbsp;613&nbsp;480</a>
+          <a href="mailto:jirsafitness@gmail.com">jirsafitness@gmail.com</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2026 Adam Jirsa, IČO:&nbsp;07816448 · Osobní trenér, Pelhřimov</p>
+        <div class="footer-legal">
+          <a href="/online-koucink/podminky/">Obchodní podmínky</a>
+          <a href="/odstoupeni-od-smlouvy/">Odstoupit od&nbsp;smlouvy</a>
+          <a href="/online-koucink/#ochrana-udaju">Ochrana osobních údajů</a>
+          <a href="https://webzitra.cz" target="_blank" rel="noopener">Web: WebZítra</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/odstoupeni.js?v=1"></script>
+</body>
+</html>

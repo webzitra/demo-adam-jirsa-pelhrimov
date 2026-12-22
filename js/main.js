@@ -294,7 +294,8 @@
             }).then(function() {
                 // funnel (online koučink): stránka si sama ukáže poděkování a pošle potvrzení e-mailem
                 form.dispatchEvent(new CustomEvent('lead-odeslan', { bubbles: true, detail: { jmeno: nameVal.trim(), email: emailVal.trim() } }));
-                if (btn) btn.textContent = 'Odesláno!';
+                var videt = form.getClientRects().length > 0;   // na funnelu už je místo formuláře souhrn objednávky
+                if (btn && videt) btn.textContent = 'Odesláno!';
                 form.reset();
                 setTimeout(function() {
                     if (btn) {
@@ -302,7 +303,7 @@
                         btn.disabled = false;
                         btn.style.opacity = '';
                     }
-                }, 4000);
+                }, videt ? 4000 : 0);
             }).catch(function() {
                 form.dispatchEvent(new CustomEvent('lead-chyba', { bubbles: true }));
                 if (btn) {
@@ -320,17 +321,21 @@
     // --- Privacy modal ---
     var privacyModal = document.getElementById('ochrana-udaju-modal');
     if (privacyModal) {
-        // Open via hash links
+        // Open via hash links (i odkazem z jiné stránky: /online-koucink/#ochrana-udaju)
+        var openPrivacy = function() {
+            privacyModal.removeAttribute('hidden');
+            document.body.style.overflow = 'hidden';
+            requestAnimationFrame(function() {
+                privacyModal.classList.add('visible');
+            });
+        };
         document.querySelectorAll('a[href="#ochrana-udaju"]').forEach(function(link) {
             link.addEventListener('click', function(e) {
                 e.preventDefault();
-                privacyModal.removeAttribute('hidden');
-                document.body.style.overflow = 'hidden';
-                requestAnimationFrame(function() {
-                    privacyModal.classList.add('visible');
-                });
+                openPrivacy();
             });
         });
+        if (location.hash === '#ochrana-udaju') openPrivacy();
 
         // Close button
         var closeBtn = privacyModal.querySelector('.privacy-modal-close');

@@ -33,8 +33,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../img/apple-touch-icon.png">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="../css/style.css?v=22">
-  <link rel="stylesheet" href="../css/funnel.css?v=2">
+  <link rel="stylesheet" href="../css/style.css?v=23">
+  <link rel="stylesheet" href="../css/funnel.css?v=3">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="page-online page-funnel">
@@ -74,7 +74,7 @@
 
         <div class="vsl-cta">
           <a href="#cta" class="btn btn-primary btn-lg vsl-tlacitko" data-odkud="video">Chci začít</a>
-          <p class="vsl-pozn">Dvě otázky a&nbsp;kontakt. Ozvu&nbsp;se&nbsp;ti do&nbsp;24&nbsp;hodin.</p>
+          <p class="vsl-pozn">Dvě otázky, kontakt a&nbsp;můžeme začít.</p>
         </div>
 
         <div class="hero-stats fade-in">
@@ -365,7 +365,7 @@
             <li>Rada, které doplňky stravy mají smysl</li>
           </ul>
           <a href="#cta" class="btn btn-primary btn-lg" data-odkud="cena">Chci začít</a>
-          <p class="f-bez">Bez závazku, platíš měsíc od&nbsp;měsíce. První konzultace je zdarma.</p>
+          <p class="f-bez">Bez závazku, platíš měsíc od&nbsp;měsíce a&nbsp;zrušíš kdykoliv.</p>
         </div>
       </div>
     </div>
@@ -433,10 +433,17 @@
           </div>
           <div class="service-accordion-item">
             <div class="service-accordion-header" role="button" tabindex="0" aria-expanded="false">
-              <div class="service-accordion-info"><h3 class="service-accordion-name">Co bude, až odešlu dotazník?</h3></div>
+              <div class="service-accordion-info"><h3 class="service-accordion-name">Co bude, až zaplatím?</h3></div>
               <span class="service-accordion-toggle" aria-hidden="true">+</span>
             </div>
-            <div class="service-accordion-body"><div class="service-accordion-body-inner"><p class="service-accordion-desc">Do&nbsp;24&nbsp;hodin se ozvu a&nbsp;domluvíme konzultaci. Je zdarma. Řekneš mi, co chceš, kde začínáš a&nbsp;jestli tě něco zdravotně omezuje. Když si sedneme, dostaneš přístup do&nbsp;aplikace a&nbsp;první plán.</p></div></div>
+            <div class="service-accordion-body"><div class="service-accordion-body-inner"><p class="service-accordion-desc">Do&nbsp;24&nbsp;hodin se ti ozvu a&nbsp;doptám se, kde začínáš, kolik máš času a&nbsp;jestli tě něco zdravotně omezuje. Pak dostaneš přístup do&nbsp;aplikace a&nbsp;první plán.</p></div></div>
+          </div>
+          <div class="service-accordion-item">
+            <div class="service-accordion-header" role="button" tabindex="0" aria-expanded="false">
+              <div class="service-accordion-info"><h3 class="service-accordion-name">Jak koučink zruším?</h3></div>
+              <span class="service-accordion-toggle" aria-hidden="true">+</span>
+            </div>
+            <div class="service-accordion-body"><div class="service-accordion-body-inner"><p class="service-accordion-desc">Sám přes odkaz v&nbsp;potvrzovacím e-mailu, nebo mi napiš. Koučink doběhne do&nbsp;konce zaplaceného měsíce a&nbsp;nic dalšího se nestrhne. Do&nbsp;14&nbsp;dnů od&nbsp;objednání můžeš od&nbsp;smlouvy i&nbsp;odstoupit, pak ti vrátím celou částku.</p></div></div>
           </div>
         </div>
       </div>
@@ -448,7 +455,7 @@
     <div class="container">
       <div class="f-zaver-text">
         <h2>Čeho chceš <span>dosáhnout?</span></h2>
-        <p>Vyber a&nbsp;pak už jen jedna otázka a&nbsp;kontakt. Do&nbsp;24&nbsp;hodin se ti ozvu a&nbsp;domluvíme konzultaci zdarma.</p>
+        <p>Vyber a&nbsp;pak už jen jedna otázka a&nbsp;kontakt. Do&nbsp;24&nbsp;hodin od&nbsp;platby se ti ozvu a&nbsp;začneme.</p>
         <p class="f-primo">Radši zavoláš? <a href="tel:+420731613480">731&nbsp;613&nbsp;480</a><br>Nebo napiš na <a href="https://www.instagram.com/adam.jirsa.fit/" target="_blank" rel="noopener">Instagram</a>.</p>
       </div>
 
@@ -481,7 +488,7 @@
 
           <fieldset class="f-otazka" data-krok="kontakt">
             <legend>Kam se ti mám ozvat?</legend>
-            <p class="f-otazka-pozn">Do&nbsp;24&nbsp;hodin se ozvu a&nbsp;domluvíme konzultaci zdarma.</p>
+            <p class="f-otazka-pozn">Po&nbsp;zaplacení se ti do&nbsp;24&nbsp;hodin ozvu a&nbsp;začneme.</p>
             <div class="form-group">
               <label for="name">Jméno</label>
               <input type="text" id="name" name="name" autocomplete="name" required>
@@ -494,33 +501,33 @@
               <label for="email">E-mail</label>
               <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required>
             </div>
+            <input type="hidden" name="Platba" value="Teď pokračuje k platbě. Jakmile zaplatí, přijde ti e-mail „Zaplaceno“.">
             <input type="text" name="web" class="form-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
             <p class="f-chyba" role="alert" hidden>Nepovedlo se to odeslat. Zkus to prosím ještě jednou, nebo zavolej <a href="tel:+420731613480">731&nbsp;613&nbsp;480</a>.</p>
-            <button type="submit" class="btn btn-primary btn-lg">Odeslat</button>
-            <p class="form-note">Údaje použiju jen k&nbsp;tomu, abych se ti ozval. <a href="#ochrana-udaju">Ochrana údajů</a></p>
+            <button type="submit" class="btn btn-primary btn-lg">Pokračovat k&nbsp;platbě</button>
+            <p class="form-note">Údaje použiju jen kvůli koučinku. <a href="#ochrana-udaju">Ochrana údajů</a></p>
           </fieldset>
         </form>
 
-        <!-- předání: po odeslání se zapíšou odpovědi a počká se, až to opravdu odejde (js/vsl.js) -->
+        <!-- předání: po odeslání se zapíšou odpovědi a počká se, až to opravdu odejde (js/objednavka.js) -->
         <div class="f-predani" id="predani" hidden>
-          <h3 class="dekuji-titulek">Ukládám si tvoje odpovědi</h3>
+          <h3 class="f-titulek">Ukládám si tvoje odpovědi</h3>
           <ul></ul>
         </div>
 
-        <!-- poděkování po odeslání dotazníku (video Adama + potvrzení e-mailem) -->
-        <div class="dekuji" id="dekuji" hidden>
-          <h3 class="dekuji-titulek">Hotovo, dotazník mám</h3>
-          <div class="vsl-player dekuji-video">
-            <video id="dekuji-video" playsinline preload="metadata" poster="../img/web/dekuji-prvni.webp">
-              <source src="../video/dekuji-720.mp4?v=19" type="video/mp4" media="(max-width: 768px)">
-              <source src="../video/dekuji-1080.mp4?v=19" type="video/mp4">
-            </video>
-            <button class="vsl-zvuk dekuji-zvuk" type="button" aria-label="Pustit video se zvukem" hidden>
-              <span class="vsl-zvuk-ikona"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg></span>
-              <span class="vsl-zvuk-text">Pustit se zvukem</span>
-            </button>
-          </div>
-          <p class="dekuji-text">Do&nbsp;24&nbsp;hodin se ti ozvu. <span class="dekuji-mail" hidden>Potvrzení ti posílám na&nbsp;e-mail <strong></strong>.</span></p>
+        <!-- objednávka: souhrn musí podle zákona být hned u tlačítka (§ 1826a OZ), tlačítko otevře platbu na Stripe (api/platba.js) -->
+        <div class="f-objednavka" id="objednavka" hidden>
+          <h3 class="f-titulek">Dotazník mám, můžeme začít</h3>
+          <p class="f-castka"><strong>2&nbsp;500&nbsp;Kč</strong> měsíčně</p>
+          <dl>
+            <div><dt>Dostaneš</dt><dd>trénink a&nbsp;jídelníček na&nbsp;míru, každý týden kontrolu a&nbsp;zprávy kdykoliv</dd></div>
+            <div><dt>Platíš</dt><dd>dnes 2&nbsp;500&nbsp;Kč, pak se stejná částka strhne každý měsíc sama</dd></div>
+            <div><dt>Zrušíš</dt><dd>kdykoliv, doběhne jen zaplacený měsíc</dd></div>
+            <div><dt>Odstoupíš</dt><dd>do&nbsp;14&nbsp;dnů a&nbsp;vrátím ti celou částku</dd></div>
+          </dl>
+          <p class="f-zprava" role="alert" hidden></p>
+          <button type="button" class="btn btn-primary btn-lg">Objednat a&nbsp;zaplatit 2&nbsp;500&nbsp;Kč</button>
+          <p class="form-note">Platí se kartou přes Stripe. Objednáním souhlasíš s&nbsp;<a href="podminky/" target="_blank">obchodními podmínkami</a> a&nbsp;žádáš, ať začneme hned.</p>
         </div>
       </div>
     </div>
@@ -550,8 +557,9 @@
       <div class="footer-bottom">
         <p class="footer-copy">&copy; 2026 Adam Jirsa, IČO:&nbsp;07816448 · Osobní trenér, Pelhřimov</p>
         <div class="footer-legal">
+          <a href="podminky/">Obchodní podmínky</a>
+          <a href="/odstoupeni-od-smlouvy/">Odstoupit od&nbsp;smlouvy</a>
           <a href="#ochrana-udaju">Ochrana osobních údajů</a>
-          <span class="footer-sep">·</span>
           <a href="https://webzitra.cz" target="_blank" rel="noopener">Web: WebZítra</a>
         </div>
       </div>
@@ -566,25 +574,25 @@
       <h2>Ochrana osobních údajů</h2>
       <div class="privacy-text">
         <h3>1. Správce údajů</h3>
-        <p>Adam Jirsa, IČO:&nbsp;07816448<br>Pelhřimov<br>E-mail: jirsafitness@gmail.com<br>Tel: +420 731 613 480</p>
+        <p>Adam Jirsa, IČO:&nbsp;07816448<br>Nová Cerekev 182, 394&nbsp;15 Nová Cerekev<br>E-mail: jirsafitness@gmail.com<br>Tel: +420 731 613 480</p>
 
         <h3>2. Jaké údaje zpracováváme</h3>
-        <p>Prostřednictvím kontaktního formuláře zpracováváme: jméno, e-mail, telefon a&nbsp;odpovědi v&nbsp;dotazníku (váš cíl a&nbsp;zkušenosti). Tyto údaje slouží výhradně pro odpověď na vaši poptávku a&nbsp;domluvení spolupráce.</p>
+        <p>Prostřednictvím kontaktního formuláře zpracováváme: jméno, e-mail, telefon a&nbsp;odpovědi v&nbsp;dotazníku (váš cíl a&nbsp;zkušenosti). Tyto údaje slouží k&nbsp;odpovědi na&nbsp;vaši poptávku a&nbsp;k&nbsp;online koučinku, který si objednáte. Když platíte, zpracováváme i&nbsp;číslo objednávky a&nbsp;údaje o&nbsp;platbě. Číslo karty nevidíme, zadáváte ho přímo společnosti Stripe.</p>
 
         <h3>3. Právní základ</h3>
-        <p>Zpracování probíhá na základě vašeho souhlasu (odeslání formuláře) a&nbsp;oprávněného zájmu (odpověď na poptávku) dle čl.&nbsp;6 odst.&nbsp;1 písm.&nbsp;a) a&nbsp;f) GDPR.</p>
+        <p>Údaje potřebujeme, abychom mohli odpovědět na&nbsp;poptávku, uzavřít smlouvu a&nbsp;plnit ji (čl.&nbsp;6 odst.&nbsp;1 písm.&nbsp;b) GDPR). Doklady o&nbsp;platbách uchováváme, protože to ukládá zákon (písm.&nbsp;c).</p>
 
         <h3>4. Doba uchování</h3>
-        <p>Osobní údaje uchováváme po dobu nezbytnou pro vyřízení poptávky, maximálně 1&nbsp;rok od posledního kontaktu, pokud nedojde k&nbsp;uzavření spolupráce.</p>
+        <p>Osobní údaje uchováváme po dobu nezbytnou pro vyřízení poptávky, maximálně 1&nbsp;rok od posledního kontaktu, pokud nedojde k&nbsp;uzavření spolupráce. Údaje klientů uchováváme po&nbsp;dobu koučinku a&nbsp;doklady o&nbsp;platbách tak dlouho, jak ukládají daňové předpisy.</p>
 
         <h3>5. Cookies a&nbsp;měření návštěvnosti</h3>
-        <p>Tato stránka neukládá do&nbsp;vašeho zařízení žádné cookies. Počítáme jen návštěvy, odkud přišly, typ zařízení, zobrazené části stránky, kliknutí a&nbsp;dokončené kroky dotazníku. Nic z&nbsp;toho neříká, kdo jste.</p>
+        <p>Tato stránka neukládá do&nbsp;vašeho zařízení žádné cookies. Vyplněný dotazník si prohlížeč pamatuje, jen dokud nezaplatíte nebo nezavřete okno. Počítáme jen návštěvy, odkud přišly, typ zařízení, zobrazené části stránky, kliknutí a&nbsp;dokončené kroky dotazníku. Nic z&nbsp;toho neříká, kdo jste.</p>
 
         <h3>6. Vaše práva</h3>
         <p>Máte právo na přístup k&nbsp;údajům, opravu, výmaz, omezení zpracování a&nbsp;přenositelnost. Pro uplatnění práv nás kontaktujte na výše uvedeném e-mailu. Máte také právo podat stížnost u&nbsp;Úřadu pro ochranu osobních údajů (uoou.cz).</p>
 
         <h3>7. Předávání údajů</h3>
-        <p>Vaše údaje nepředáváme třetím stranám s&nbsp;výjimkou poskytovatele hostingu (Vercel Inc.) a&nbsp;správce webu WebZítra, který poptávky z&nbsp;formuláře doručuje e-mailem.</p>
+        <p>Vaše údaje předáváme jen těm, kdo nám pomáhají web provozovat: hosting (Vercel Inc.), správce webu WebZítra, který doručuje poptávky z&nbsp;formuláře, rozesílání e-mailů (Resend) a&nbsp;platby kartou (Stripe Payments Europe, Ltd., Irsko).</p>
       </div>
     </div>
   </div>
@@ -592,9 +600,10 @@
   <!-- ====== PLOVOUCÍ TLAČÍTKO V TELEFONU ====== -->
   <a href="#cta" class="floating-cta hidden" data-odkud="plovouci">Chci začít</a>
 
-  <script src="../js/main.js?v=25"></script>
-  <script src="../js/vsl.js?v=2"></script>
-  <script src="../js/funnel.js?v=2"></script>
+  <script src="../js/main.js?v=26"></script>
+  <script src="../js/vsl.js?v=3"></script>
+  <script src="../js/objednavka.js?v=1"></script>
+  <script src="../js/funnel.js?v=3"></script>
 
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
@@ -610,7 +619,6 @@
       "jobTitle": "Osobní trenér a výživový poradce",
       "telephone": "+420731613480",
       "email": "jirsafitness@gmail.com",
-      "taxID": "CZ07816448",
       "sameAs": ["https://www.instagram.com/adam.jirsa.fit/", "https://www.facebook.com/Adam.Jirsa.Fitness"]
     },
     "areaServed": "CZ",

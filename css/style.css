@@ -3313,7 +3313,7 @@ section {
   bottom: 1.25rem;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 500;
+  z-index: 350; /* pod cookies lištou (400), ať v telefonu nepřekrývá „Odmítnout“ */
   background: var(--color-accent);
   color: var(--color-text-on-accent);
   padding: 0.9rem 2rem;

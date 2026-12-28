@@ -151,7 +151,8 @@ async function potvrd(id) {                           // volá se ze stránky i 
   const castka = kc(Math.round((s.amount_total || 0) / 100)), jmeno = m.jmeno || (s.customer_details && s.customer_details.name) || '';
   const cislo = m.cislo || s.client_reference_id || s.id, zk = s.livemode === false ? '[zkouška] ' : '';
   const dotaznik = zona.rozsifruj(m.dotaznik) || {};
-  const pozvanka = zona.pozvanka({ email, jmeno, telefon: m.telefon, cislo, cil: dotaznik.cil, uroven: dotaznik.uroven, od: s.created });
+  // zkušební platba z náhledu účet v ostré aplikaci nezaloží, leda má náhled ZONA_URL nastavenou schválně
+  const pozvanka = s.livemode === false && !process.env.ZONA_URL ? null : zona.pozvanka({ email, jmeno, telefon: m.telefon, cislo, cil: dotaznik.cil, uroven: dotaznik.uroven, od: s.created });
   const ucet = zona.odkaz(pozvanka);
   if (m.potvrzeno) return { stav: 'zaplaceno', odeslano: true, ucet };
   const [klient, adam] = await Promise.all([
@@ -202,13 +203,14 @@ async function potvrd(id) {                           // volá se ze stránky i 
 async function konecPredplatneho(id) {
   const p = await stripe('GET', '/v1/subscriptions/' + encodeURIComponent(id));
   if (p.status !== 'canceled') return true;
-  const m = p.metadata || {};
-  const zavreno = m.cislo ? await zona.rekni({ konec: zona.zasifruj({ konec: m.cislo }) }) : false;
-  return posli({
+  const m = p.metadata || {}, vAplikaci = zona.jede && !!m.cislo;
+  const zavreno = vAplikaci && await zona.rekni({ konec: zona.zasifruj({ konec: m.cislo }) });
+  const odeslano = await posli({
     komu: ADAM, klic: p.id + '-konec', odWebu: true, predmet: `Konec koučinku: ${m.jmeno || p.id}`,
     text: [`${m.jmeno || 'Klient'} má ukončené předplatné online koučinku a další měsíc už se nestrhne.`, '',
-      `Telefon: ${m.telefon || 'chybí'}`, `Objednávka: ${m.cislo || p.id}`, '', zavreno ? 'Přístup do aplikace se mu zavřel sám.' : 'Přístup do klientské zóny můžeš vypnout.'].join('\n'),
+      `Telefon: ${m.telefon || 'chybí'}`, `Objednávka: ${m.cislo || p.id}`, '', zavreno ? 'Přístup do aplikace se zavřel sám. Kdo s tebou trénuje i osobně, tomu zůstal.' : vAplikaci ? 'Přístup do aplikace se zavře sám, jakmile se s ní web spojí.' : 'Přístup do klientské zóny můžeš vypnout.'].join('\n'),
   });
+  return odeslano && (zavreno || !vAplikaci);         // ne = Stripe to pošle znovu, dokud aplikace účet nezavře
 }
 
 module.exports = async (req, res) => {

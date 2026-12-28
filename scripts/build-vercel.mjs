@@ -23,7 +23,7 @@ if (process.env.VERCEL_ENV === 'preview') {
   const predvest = zkusebniStripe ? 'client-leads|odstoupeni' : 'client-leads|platba|odstoupeni';
   const zkouska = `<script>(function(){var F=window.fetch;window.fetch=function(u,o){u=String(u&&u.url||u);if(!/\\/api\\/(${predvest})/.test(u))return F.apply(this,arguments);`
     + `var d={success:true,ok:true},b={};try{b=JSON.parse(o.body)}catch(e){}`
-    + `if(/platba\\?id=/.test(u))d.stav='zaplaceno';else if(/platba/.test(u))d.url='/online-koucink/dekuji/?platba=nahled';`
+    + `if(/platba\\?id=/.test(u)){d.stav='zaplaceno';d.ucet='#co-bude-dal'}else if(/platba/.test(u))d.url='/online-koucink/dekuji/?platba=nahled';`
     + `else if(/odstoupeni/.test(u)){d.potvrzeno=true;d.cas=new Date().toLocaleString('cs-CZ');d.obsah='Odstupuji od smlouvy: '+b.smlouva+'\\nJméno: '+b.jmeno+'\\nE-mail: '+b.email}`
     + `return new Promise(function(ok){setTimeout(function(){ok(new Response(JSON.stringify(d),{status:200,headers:{'Content-Type':'application/json'}}))},600)})}})()</script>`;
   for (const stranka of ['index.html', 'online-koucink/index.html', 'online-koucink/dekuji/index.html', 'odstoupeni-od-smlouvy/index.html']) {

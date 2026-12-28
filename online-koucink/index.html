@@ -34,7 +34,7 @@
 
   <!-- Styles -->
   <link rel="stylesheet" href="../css/style.css?v=23">
-  <link rel="stylesheet" href="../css/funnel.css?v=6">
+  <link rel="stylesheet" href="../css/funnel.css?v=7">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="page-online page-funnel">
@@ -410,7 +410,7 @@
               <div class="service-accordion-info"><h3 class="service-accordion-name">Co bude, až zaplatím?</h3></div>
               <span class="service-accordion-toggle" aria-hidden="true">+</span>
             </div>
-            <div class="service-accordion-body"><div class="service-accordion-body-inner"><p class="service-accordion-desc">Do&nbsp;24&nbsp;hodin se ti ozvu a&nbsp;doptám se, kde začínáš, kolik máš času a&nbsp;jestli tě něco zdravotně omezuje. Pak dostaneš přístup do&nbsp;aplikace a&nbsp;první plán.</p></div></div>
+            <div class="service-accordion-body"><div class="service-accordion-body-inner"><p class="service-accordion-desc">Hned si založíš účet v&nbsp;aplikaci a&nbsp;vyplníš v&nbsp;ní dva krátké dotazníky, na&nbsp;trénink a&nbsp;na&nbsp;jídlo. Do&nbsp;24&nbsp;hodin se ti ozvu a&nbsp;připravím ti první plán.</p></div></div>
           </div>
           <div class="service-accordion-item">
             <div class="service-accordion-header" role="button" tabindex="0" aria-expanded="false">
@@ -552,12 +552,13 @@
 
         <h3>2. Jaké údaje zpracováváme</h3>
         <p>Prostřednictvím kontaktního formuláře zpracováváme: jméno, e-mail, telefon a&nbsp;odpovědi v&nbsp;dotazníku (váš cíl a&nbsp;zkušenosti). Tyto údaje slouží k&nbsp;odpovědi na&nbsp;vaši poptávku a&nbsp;k&nbsp;online koučinku, který si objednáte. Když platíte, zpracováváme i&nbsp;číslo objednávky a&nbsp;údaje o&nbsp;platbě. Číslo karty nevidíme, zadáváte ho přímo společnosti Stripe.</p>
+        <p>V&nbsp;klientské aplikaci zpracováváme, co do&nbsp;ní zapíšete: odpovědi v&nbsp;dotaznících, tréninky, jídlo a&nbsp;zprávy. Se&nbsp;souhlasem i&nbsp;údaje o&nbsp;zdraví a&nbsp;těle, třeba zranění, alergie, váhu, míry nebo fotky.</p>
 
         <h3>3. Právní základ</h3>
-        <p>Údaje potřebujeme, abychom mohli odpovědět na&nbsp;poptávku, uzavřít smlouvu a&nbsp;plnit ji (čl.&nbsp;6 odst.&nbsp;1 písm.&nbsp;b) GDPR). Doklady o&nbsp;platbách uchováváme, protože to ukládá zákon (písm.&nbsp;c).</p>
+        <p>Údaje potřebujeme, abychom mohli odpovědět na&nbsp;poptávku, uzavřít smlouvu a&nbsp;plnit ji (čl.&nbsp;6 odst.&nbsp;1 písm.&nbsp;b) GDPR). Doklady o&nbsp;platbách uchováváme, protože to ukládá zákon (písm.&nbsp;c). Údaje o&nbsp;zdraví zpracováváme jen s&nbsp;vaším výslovným souhlasem (čl.&nbsp;9 odst.&nbsp;2 písm.&nbsp;a). Dáváte ho v&nbsp;aplikaci a&nbsp;kdykoliv ho tam můžete odvolat, tím se ty údaje smažou.</p>
 
         <h3>4. Doba uchování</h3>
-        <p>Osobní údaje uchováváme po dobu nezbytnou pro vyřízení poptávky, maximálně 1&nbsp;rok od posledního kontaktu, pokud nedojde k&nbsp;uzavření spolupráce. Údaje klientů uchováváme po&nbsp;dobu koučinku a&nbsp;doklady o&nbsp;platbách tak dlouho, jak ukládají daňové předpisy.</p>
+        <p>Osobní údaje uchováváme po dobu nezbytnou pro vyřízení poptávky, maximálně 1&nbsp;rok od posledního kontaktu, pokud nedojde k&nbsp;uzavření spolupráce. Údaje klientů uchováváme po&nbsp;dobu koučinku a&nbsp;doklady o&nbsp;platbách tak dlouho, jak ukládají daňové předpisy. Po&nbsp;skončení koučinku údaje z&nbsp;aplikace smažeme, když o&nbsp;to požádáte.</p>
 
         <h3>5. Cookies a&nbsp;měření návštěvnosti</h3>
         <p>Tato stránka neukládá do&nbsp;vašeho zařízení žádné cookies. Vyplněný dotazník si prohlížeč pamatuje, jen dokud nezaplatíte nebo nezavřete okno. Počítáme jen návštěvy, odkud přišly, typ zařízení, zobrazené části stránky, kliknutí a&nbsp;dokončené kroky dotazníku. Nic z&nbsp;toho neříká, kdo jste.</p>
@@ -566,7 +567,7 @@
         <p>Máte právo na přístup k&nbsp;údajům, opravu, výmaz, omezení zpracování a&nbsp;přenositelnost. Pro uplatnění práv nás kontaktujte na výše uvedeném e-mailu. Máte také právo podat stížnost u&nbsp;Úřadu pro ochranu osobních údajů (uoou.cz).</p>
 
         <h3>7. Předávání údajů</h3>
-        <p>Vaše údaje předáváme jen těm, kdo nám pomáhají web provozovat: hosting (Vercel Inc.), správce webu WebZítra, který doručuje poptávky z&nbsp;formuláře, rozesílání e-mailů (Resend) a&nbsp;platby kartou (Stripe Payments Europe, Ltd., Irsko).</p>
+        <p>Vaše údaje předáváme jen těm, kdo nám pomáhají web provozovat: hosting (Vercel Inc.), databáze aplikace (Supabase, data uložená v&nbsp;EU), správce webu WebZítra, který doručuje poptávky z&nbsp;formuláře a&nbsp;stará se o&nbsp;aplikaci, rozesílání e-mailů (Resend) a&nbsp;platby kartou (Stripe Payments Europe, Ltd., Irsko).</p>
       </div>
     </div>
   </div>
@@ -576,8 +577,8 @@
 
   <script src="../js/main.js?v=26"></script>
   <script src="../js/vsl.js?v=3"></script>
-  <script src="../js/objednavka.js?v=1"></script>
-  <script src="../js/funnel.js?v=6"></script>
+  <script src="../js/objednavka.js?v=2"></script>
+  <script src="../js/funnel.js?v=7"></script>
 
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">

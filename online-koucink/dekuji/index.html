@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
   <link rel="stylesheet" href="/css/style.css?v=23">
-  <link rel="stylesheet" href="/css/funnel.css?v=3">
+  <link rel="stylesheet" href="/css/funnel.css?v=7">
 </head>
 <body class="page-online page-funnel">
 
@@ -24,7 +24,15 @@
     <div class="container">
       <div class="f-hotovo-hlava" aria-live="polite">
         <div data-pro="overuju"><h1>Ověřuju platbu</h1><div class="f-bezici" aria-hidden="true"></div></div>
-        <div data-pro="zaplaceno"><h1>Zaplaceno, jdeme na to</h1><p>Do&nbsp;24&nbsp;hodin se ti ozvu. Potvrzení ti jde <span data-email>na e-mail</span>.</p></div>
+        <div data-pro="zaplaceno">
+          <h1>Zaplaceno, jdeme na to</h1>
+          <p data-bez-uctu>Do&nbsp;24&nbsp;hodin se ti ozvu. Potvrzení ti jde <span data-email>na e-mail</span>.</p>
+          <div data-s-uctem hidden>
+            <p>Teď si založ účet v&nbsp;aplikaci. Budeš v&nbsp;ní mít plán i&nbsp;mě po&nbsp;ruce.</p>
+            <a class="btn btn-primary btn-lg" data-ucet-odkaz href="#co-bude-dal">Založit účet</a>
+            <p class="f-hotovo-pozn">Stejný odkaz ti jde <span data-email>na e-mail</span>.</p>
+          </div>
+        </div>
         <div data-pro="ceka"><h1>Objednávku mám</h1><p>Platba se ještě zpracovává. Jakmile dorazí, přijde ti potvrzení na e-mail a&nbsp;do&nbsp;24&nbsp;hodin se ti ozvu.</p></div>
       </div>
 
@@ -47,7 +55,12 @@
   <section class="f-sekce f-dal" id="co-bude-dal">
     <div class="container">
       <h2>Co bude dál</h2>
-      <ol>
+      <ol data-s-uctem hidden>
+        <li><strong>Založíš si účet</strong>Zabere to chvilku a&nbsp;heslo nepotřebuješ.</li>
+        <li><strong>Vyplníš dva dotazníky</strong>Jeden na&nbsp;trénink, druhý na&nbsp;jídlo. Oba jsou krátké.</li>
+        <li><strong>Připravím ti plán</strong>Do&nbsp;24&nbsp;hodin se ti ozvu. Po&nbsp;prvním týdnu projdeme, jak to šlo.</li>
+      </ol>
+      <ol data-bez-uctu>
         <li><strong>Do&nbsp;24&nbsp;hodin se ti ozvu</strong>Doptám se, kde začínáš, kolik máš času a&nbsp;jestli tě něco zdravotně omezuje.</li>
         <li><strong>Dostaneš přístup do aplikace</strong>Najdeš v&nbsp;ní první tréninkový plán a&nbsp;jídelníček.</li>
         <li><strong>Po týdnu první kontrola</strong>Projdeme, jak to šlo, a&nbsp;plán upravím.</li>
@@ -84,7 +97,7 @@
   </footer>
 
   <script src="/js/vsl.js?v=3"></script>
-  <script src="/js/funnel.js?v=3"></script>
-  <script src="/js/dekuji.js?v=1"></script>
+  <script src="/js/funnel.js?v=7"></script>
+  <script src="/js/dekuji.js?v=2"></script>
 </body>
 </html>

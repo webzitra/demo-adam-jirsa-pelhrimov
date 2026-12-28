@@ -303,12 +303,15 @@ html.f-zamek { overflow: hidden; }
 .f-hotovo h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.08; }
 .f-hotovo-hlava p { max-width: 38rem; margin: 0.9rem auto 0; font-size: clamp(1.05rem, 1.6vw, 1.2rem); line-height: 1.5; color: rgba(255, 255, 255, 0.78); text-wrap: balance; }
 .f-hotovo-hlava strong { color: #ffffff; overflow-wrap: anywhere; }
+.f-hotovo-hlava .btn { margin-top: 1.5rem; }
+.f-hotovo-hlava .f-hotovo-pozn { margin-top: 0.9rem; font-size: 0.98rem; }
 .f-bezici { width: min(100%, 15rem); height: 3px; margin: 1.6rem auto 0; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--color-accent), transparent) 0 0 / 50% 100% no-repeat rgba(255, 255, 255, 0.14); animation: f-bezici 1.3s linear infinite; }
 @keyframes f-bezici { from { background-position: -100% 0; } to { background-position: 200% 0; } }
 .f-hotovo .vsl-player { max-width: 54rem; margin: clamp(1.5rem, 3.5vw, 2.5rem) auto 0; transition: opacity 0.9s ease 0.45s; }
 .f-hotovo[data-stav="overuju"] .vsl-player { opacity: 0; pointer-events: none; }
 .f-hotovo .vsl-zvuk { justify-content: flex-end; padding-bottom: clamp(0.6rem, 6vw, 5.25rem); } /* tlačítko pod obličejem */
 .f-dal ol { list-style: none; counter-reset: krok; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem clamp(1.5rem, 4vw, 3rem); margin-top: 1.75rem; padding: 0; }
+.f-dal ol[hidden] { display: none; }
 .f-dal li { counter-increment: krok; padding-top: 1rem; border-top: 3px solid var(--color-accent); line-height: 1.5; color: var(--color-text-muted); }
 .f-dal li strong { display: block; margin-bottom: 0.3rem; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; color: var(--color-text); }
 .f-dal .f-drobne { margin-top: 2.25rem; text-align: left; font-size: 1rem; }

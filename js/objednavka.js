@@ -124,6 +124,11 @@
     }, true);
 
     // ---------- platba ----------
+    function popisek(jmeno) {            // „hubnout“ → „Zhubnout“; „Něco jiného“ Adamovi nic neřekne
+        var s = form.querySelector('select[name="' + jmeno + '"]');
+        var o = s && Array.prototype.filter.call(s.options, function (x) { return x.value && x.value === udaje[jmeno] && x.value !== 'jiny-cil'; })[0];
+        return o ? o.text : '';
+    }
     function rekni(text) { zprava.textContent = text; zprava.hidden = !text; }
     function tlacitko(ceka) {
         zaplatit.disabled = ceka;
@@ -137,7 +142,7 @@
         fetch('/api/platba', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ jmeno: udaje.name, email: udaje.email, telefon: udaje.phone })
+            body: JSON.stringify({ jmeno: udaje.name, email: udaje.email, telefon: udaje.phone, cil: popisek('goal'), uroven: popisek('zkusenosti') })
         }).then(function (r) { return r.json(); }).then(function (j) {
             if (!j || !j.url) throw new Error('bez adresy');
             location.href = j.url;

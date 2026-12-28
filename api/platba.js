@@ -1,11 +1,12 @@
 // Platba online koučinku přes Stripe: předplatné 2 500 Kč měsíčně. Bez knihovny, jen volání jejich API.
-//   POST {jmeno, email, telefon} → { url } platební stránky Stripe
-//   GET  ?id=cs_…                → { stav }, po zaplacení odejde potvrzení klientovi a oznámení Adamovi
-//   GET  ?sprava                 → přesměruje do správy předplatného (změna karty, zrušení); veřejná adresa je /predplatne
-//   POST ?stripe                 → upozornění ze Stripe. Obsahu se nevěří, vždycky se zeptáme přímo Stripe.
+//   POST {jmeno, email, telefon, cil, uroven} → { url } platební stránky Stripe
+//   GET  ?id=cs_…   → { stav, ucet }, po zaplacení odejde klientovi potvrzení s odkazem na založení účtu a Adamovi oznámení
+//   GET  ?sprava    → přesměruje do správy předplatného (změna karty, zrušení); veřejná adresa je /predplatne
+//   POST ?stripe    → upozornění ze Stripe. Obsahu se nevěří, vždycky se zeptáme přímo Stripe.
 // Do Vercelu patří jen STRIPE_SECRET_KEY: zkušební sk_test_… pro Preview, ostrý sk_live_… pro Production. Cenu, správu předplatného i upozornění si kód ve Stripe poprvé založí sám.
 const crypto = require('node:crypto');
-const { ADAM, posli, datum, jeEmail, hlidac, ipZ, telo, pole } = require('./_spolecne');
+const { ADAM, posli, dopis, datum, jeEmail, hlidac, ipZ, telo, pole } = require('./_spolecne');
+const zona = require('./_zona');
 
 const STRIPE = process.env.STRIPE_API_URL || 'https://api.stripe.com';
 const VERZE = '2026-12-16.endive';                    // podle téhle verze dokumentace jsou ověřené všechny parametry níž
@@ -90,6 +91,7 @@ function adresaWebu(req) {
 async function zacniPlatbu(req) {
   const b = telo(req);
   const jmeno = pole(b, 'jmeno', 80), email = pole(b, 'email', 200), telefon = pole(b, 'telefon', 40);
+  const cil = pole(b, 'cil', 60), uroven = pole(b, 'uroven', 60);
   if (!jeEmail(email)) return { kod: 400, chyba: 'e-mail' };
   if (mocPlateb(ipZ(req))) return { kod: 429, chyba: 'limit' };
   const web = adresaWebu(req);
@@ -102,6 +104,7 @@ async function zacniPlatbu(req) {
       'line_items[0][price]': await najdiCenu(), 'line_items[0][quantity]': '1',
       customer_email: email, client_reference_id: cislo,
       'metadata[cislo]': cislo, 'metadata[jmeno]': jmeno, 'metadata[telefon]': telefon,
+      ...(zona.jede && (cil || uroven) ? { 'metadata[dotaznik]': zona.zasifruj({ cil, uroven }) } : {}),      // Stripe do toho nic není, přečte to jen aplikace
       'subscription_data[description]': NAZEV,
       'subscription_data[metadata][cislo]': cislo, 'subscription_data[metadata][jmeno]': jmeno, 'subscription_data[metadata][telefon]': telefon,
       'subscription_data[invoice_settings][footer]': 'Adam Jirsa, IČO 07816448, Nová Cerekev 182, 394 15 Nová Cerekev. Nejsem plátce DPH.',
@@ -143,56 +146,68 @@ async function potvrd(id) {                           // volá se ze stránky i 
   const s = await stripe('GET', '/v1/checkout/sessions/' + encodeURIComponent(id), { 'expand[]': 'subscription' });
   if (s.status !== 'complete' || s.payment_status !== 'paid') return { stav: 'ceka', odeslano: true };
   const m = s.metadata || {};
-  if (m.potvrzeno) return { stav: 'zaplaceno', odeslano: true };
   const p = s.subscription || {}, konec = p.current_period_end || (((p.items || {}).data || [])[0] || {}).current_period_end;
   const email = (s.customer_details && s.customer_details.email) || s.customer_email;
   const castka = kc(Math.round((s.amount_total || 0) / 100)), jmeno = m.jmeno || (s.customer_details && s.customer_details.name) || '';
   const cislo = m.cislo || s.client_reference_id || s.id, zk = s.livemode === false ? '[zkouška] ' : '';
+  const dotaznik = zona.rozsifruj(m.dotaznik) || {};
+  const pozvanka = zona.pozvanka({ email, jmeno, telefon: m.telefon, cislo, cil: dotaznik.cil, uroven: dotaznik.uroven, od: s.created });
+  const ucet = zona.odkaz(pozvanka);
+  if (m.potvrzeno) return { stav: 'zaplaceno', odeslano: true, ucet };
   const [klient, adam] = await Promise.all([
     posli({
-      komu: email, klic: s.id + '-klient', predmet: zk + 'Zaplaceno, jdeme na to',
-      text: [
-        'Ahoj,', '',
-        'platba dorazila a do 24 hodin se ti ozvu. Doptám se, kde začínáš, kolik máš času a jestli tě něco zdravotně omezuje. Pak dostaneš přístup do aplikace a první plán.', '',
-        'CO MÁŠ OBJEDNANÉ',
-        `${NAZEV}, ${kc(CENA)} měsíčně`,
-        `Objednávka ${cislo}`,
-        `Zaplaceno ${castka}, ${datum(new Date(s.created * 1000))}`,
-        konec ? `Další platba ${datum(new Date(konec * 1000))}, strhne se sama ze stejné karty` : 'Další platba se strhne sama za měsíc ze stejné karty', '',
-        'ZRUŠIT KOUČINK NEBO ZMĚNIT KARTU',
-        `Kdykoliv tady: ${OSTRY_WEB}/predplatne`,
-        'Koučink pak doběhne do konce zaplaceného měsíce a nic dalšího se nestrhne.', '',
-        'ODSTOUPIT OD SMLOUVY',
-        `Do 14 dnů od objednání tady: ${OSTRY_WEB}/odstoupeni-od-smlouvy/`,
-        'Vrátím ti celou částku.', '',
-        'Kdyby cokoliv, odpověz na tenhle e-mail nebo zavolej na 731 613 480.', '',
-        'Těším se na naši spolupráci.', 'Adam Jirsa', 'osobní trenér a výživový poradce', '', '',
-        '----------------------------------------', 'OBCHODNÍ PODMÍNKY K TVÉ OBJEDNÁVCE', '', await textPodminek(),
-      ].join('\n'),
+      komu: email, klic: s.id + '-klient', predmet: zk + (ucet ? 'Zaplaceno, založ si účet' : 'Zaplaceno, jdeme na to'),
+      ...dopis([
+        'Ahoj,',
+        ...(ucet ? [
+          'platba dorazila, můžeme začít. Založ si účet v aplikaci, budeš v ní mít tréninky, jídelníček i zprávy se mnou.',
+          { tlacitko: 'Založit účet', url: ucet },
+          'Čekají tam na tebe dva krátké dotazníky, na trénink a na jídlo. Podle nich ti připravím první plán. Do 24 hodin se ti ozvu.',
+          { nadpis: 'Aplikace na plochu telefonu', text: `Dej si ji na plochu, ať ji máš po ruce. Návod: ${zona.ADRESA}/zona/plocha` },
+        ] : ['platba dorazila a do 24 hodin se ti ozvu. Doptám se, kde začínáš, kolik máš času a jestli tě něco zdravotně omezuje. Pak dostaneš přístup do aplikace a první plán.']),
+        { nadpis: 'Co máš objednané', text: [
+          `${NAZEV}, ${kc(CENA)} měsíčně`,
+          `Objednávka ${cislo}`,
+          `Zaplaceno ${castka}, ${datum(new Date(s.created * 1000))}`,
+          konec ? `Další platba ${datum(new Date(konec * 1000))}, strhne se sama ze stejné karty` : 'Další platba se strhne sama za měsíc ze stejné karty',
+        ].join('\n') },
+        { nadpis: 'Zrušit koučink nebo změnit kartu', text: `Kdykoliv tady: ${OSTRY_WEB}/predplatne\nKoučink pak doběhne do konce zaplaceného měsíce a nic dalšího se nestrhne.` },
+        { nadpis: 'Odstoupit od smlouvy', text: `Do 14 dnů od objednání tady: ${OSTRY_WEB}/odstoupeni-od-smlouvy/\nVrátím ti celou částku.` },
+        'Kdyby cokoliv, odpověz na tenhle e-mail nebo zavolej na 731 613 480.',
+        'Těším se na naši spolupráci.\nAdam Jirsa\nosobní trenér a výživový poradce',
+        { drobne: 'OBCHODNÍ PODMÍNKY K TVÉ OBJEDNÁVCE\n\n' + await textPodminek() },
+      ]),
     }),
     posli({
       komu: ADAM, klic: s.id + '-adam', odWebu: true, odpoved: email, predmet: `${zk}Zaplaceno: ${jmeno || email}, online koučink`,
       text: [
         `${jmeno || 'Nový klient'} má zaplacený první měsíc online koučinku (${castka}).`, '',
         `Telefon: ${m.telefon || 'chybí'}`, `E-mail: ${email}`, `Objednávka: ${cislo}`, '',
-        'Web slibuje, že se ozveš do 24 hodin. Cíl a zkušenosti máš v e-mailu „Nová poptávka z webu“ od stejného člověka.', '',
+        ...(ucet ? [
+          ...(dotaznik.cil ? [`Cíl: ${dotaznik.cil}`] : []), ...(dotaznik.uroven ? [`Jak je na tom: ${dotaznik.uroven}`] : []),
+          'Teď si zakládá účet v aplikaci a vyplní tam oba dotazníky. Až je budeš mít, dáme ti vědět.',
+          `Kde to zrovna je, vidíš tady: ${zona.ADRESA}/admin/klienti`, '',
+          'Web slibuje, že se ozveš do 24 hodin, tak mu napiš, i kdyby dotazníky ještě chyběly.', '',
+        ] : ['Web slibuje, že se ozveš do 24 hodin. Cíl a zkušenosti máš v e-mailu „Nová poptávka z webu“ od stejného člověka.', '']),
         'Peníze a doklady jsou ve Stripe. Když odpovíš na tenhle e-mail, píšeš rovnou klientovi.',
       ].join('\n'),
     }),
+    pozvanka && zona.rekni({ pozvanka }),
   ]);
-  if (!klient || !adam) { console.error(`[platba] potvrzení neodešlo (klient ${klient}, Adam ${adam}), ${s.id}`); return { stav: 'zaplaceno', odeslano: false }; }
+  if (!klient || !adam) { console.error(`[platba] potvrzení neodešlo (klient ${klient}, Adam ${adam}), ${s.id}`); return { stav: 'zaplaceno', odeslano: false, ucet }; }
   await stripe('POST', '/v1/checkout/sessions/' + encodeURIComponent(s.id), { 'metadata[potvrzeno]': new Date().toISOString() })
     .catch((e) => console.error('[platba] značka potvrzení:', e.message));
-  return { stav: 'zaplaceno', odeslano: true };
+  return { stav: 'zaplaceno', odeslano: true, ucet };
 }
 async function konecPredplatneho(id) {
   const p = await stripe('GET', '/v1/subscriptions/' + encodeURIComponent(id));
   if (p.status !== 'canceled') return true;
   const m = p.metadata || {};
+  const zavreno = m.cislo ? await zona.rekni({ konec: zona.zasifruj({ konec: m.cislo }) }) : false;
   return posli({
     komu: ADAM, klic: p.id + '-konec', odWebu: true, predmet: `Konec koučinku: ${m.jmeno || p.id}`,
     text: [`${m.jmeno || 'Klient'} má ukončené předplatné online koučinku a další měsíc už se nestrhne.`, '',
-      `Telefon: ${m.telefon || 'chybí'}`, `Objednávka: ${m.cislo || p.id}`, '', 'Přístup do klientské zóny můžeš vypnout.'].join('\n'),
+      `Telefon: ${m.telefon || 'chybí'}`, `Objednávka: ${m.cislo || p.id}`, '', zavreno ? 'Přístup do aplikace se mu zavřel sám.' : 'Přístup do klientské zóny můžeš vypnout.'].join('\n'),
   });
 }
 
@@ -213,7 +228,8 @@ module.exports = async (req, res) => {
       const id = String(q.get('id') || '');
       if (!/^cs_(test|live)_[A-Za-z0-9]{10,}$/.test(id)) return res.status(400).json({ ok: false, chyba: 'id' });
       if (mocDotazu(ipZ(req))) return res.status(429).json({ ok: false, chyba: 'limit' });
-      return res.status(200).json({ ok: true, stav: (await potvrd(id)).stav });
+      const { stav, ucet } = await potvrd(id);
+      return res.status(200).json({ ok: true, stav, ucet: ucet || undefined });
     }
     if (req.method !== 'POST') return res.status(405).json({ ok: false });
     const u = telo(req), o = (u.data && u.data.object) || {};

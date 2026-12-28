@@ -50,6 +50,10 @@
         v.addEventListener('ended', function () { if (!v.muted) mer('click', 'video-konec'); });
     }
 
+    // ---------- po zaplacení: kolik lidí jde rovnou založit účet ----------
+    var ucet = $('[data-ucet-odkaz]');
+    if (ucet) ucet.addEventListener('click', function () { mer('click', 'zalozit-ucet'); });
+
     // ---------- Milošova váha: čára se dokreslí a číslo skáče po skutečných měřeních ----------
     $$('[data-krivka]').forEach(function (k) {
         if (klidne) return;

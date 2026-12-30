@@ -2,6 +2,9 @@
 // Pevný text, žádný obsah od návštěvníka kromě křestního jména → nedá se zneužít k rozesílání vlastních zpráv.
 // Bez RESEND_API_KEY (náhledy) nic neposílá a vrátí odeslano: false.
 const LIMIT = new Map(); // IP → časy posledních odeslání (v rámci jedné instance funkce)
+// Náhodná písmena („hBGAaqNEfUzOZywMC“) vyplňují roboti a přidávají cizí e-mail → potvrzení by chodilo lidem, kteří nic neposlali.
+// Stejné pravidlo třídí i samotné poptávky (webzita-v2, packages/shared/src/forms/bot.ts).
+const nahodnyText = (s) => /^[A-Za-z]{8,}$/.test(s) && (s.match(/[a-z][A-Z]/g) || []).length >= 3;
 
 module.exports = async (req, res) => {
   if (req.method === 'OPTIONS') return res.status(204).end();
@@ -11,6 +14,7 @@ module.exports = async (req, res) => {
   const email = String(b.email || '').trim().slice(0, 200);
   const jmeno = String(b.jmeno || '').trim().slice(0, 80);
   if (!/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(email)) return res.status(400).json({ ok: false, chyba: 'e-mail' });
+  if (nahodnyText(jmeno)) return res.status(200).json({ ok: true, odeslano: false, duvod: 'robot' });
 
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'neznama';
   const ted = Date.now();

@@ -258,9 +258,8 @@
                 return;
             }
 
-            // past na roboty: skryté pole „web“ člověk nevyplní → tváříme se, že odešlo, nic neposíláme
-            var hp = form.querySelector('[name="web"]');
-            if (hp && hp.value) { form.dispatchEvent(new CustomEvent('lead-odeslan', { bubbles: true, detail: { jmeno: '', email: '', robot: true } })); return; }
+            // past na roboty: skryté pole člověk nevyplní. Odejde s poptávkou, server ji podle něj uloží jako spam a Adamovi nepošle
+            var robot = !!(form.querySelector('[name="kontrola_pole"]') || {}).value;
 
             var btn = form.querySelector('button[type="submit"]');
             var originalText = btn ? btn.textContent : '';
@@ -273,7 +272,7 @@
             var payload = { siteId: 'adam-jirsa', page: location.pathname };
             var volby = {};
             form.querySelectorAll('input, select, textarea').forEach(function(field) {
-                if (!field.name || field.name === 'web' || !field.value.trim()) return;
+                if (!field.name || !field.value.trim()) return;
                 if (field.type === 'checkbox') {   // víc zaškrtnutých hodnot (např. kdy můžeš trénovat) → jedna položka
                     if (field.checked) (volby[field.name] = volby[field.name] || []).push(field.value);
                     return;
@@ -293,7 +292,7 @@
                 });
             }).then(function() {
                 // funnel (online koučink): stránka si sama ukáže poděkování a pošle potvrzení e-mailem
-                form.dispatchEvent(new CustomEvent('lead-odeslan', { bubbles: true, detail: { jmeno: nameVal.trim(), email: emailVal.trim() } }));
+                form.dispatchEvent(new CustomEvent('lead-odeslan', { bubbles: true, detail: { jmeno: nameVal.trim(), email: emailVal.trim(), robot: robot } }));
                 if (btn) btn.textContent = 'Odesláno!';
                 form.reset();
                 setTimeout(function() {
